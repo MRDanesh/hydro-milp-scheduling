@@ -1,0 +1,705 @@
+{
+  "data_checks": {
+    "hours": 168,
+    "price_missing": 0,
+    "price_min": 15.2,
+    "price_max": 148.2,
+    "price_mean": 50.55363095238094,
+    "negative_price_hours": 0,
+    "inflow_missing": 0,
+    "inflow_min": 13.0,
+    "inflow_max": 18.599999999999998,
+    "inflow_mean": 14.878124999999997,
+    "index_match": true
+  },
+  "run_of_river": {
+    "model_objective": 27512.24957172986,
+    "true_revenue": 27629.222461627352,
+    "energy_MWh": 552.2707534020728,
+    "starts": [
+      1.0,
+      1.0
+    ],
+    "hours_on": [
+      168.0,
+      35.999999999948386
+    ],
+    "spill_hm3": 0.0,
+    "final_storage": 2.5,
+    "minimum_storage_reached": 2.5,
+    "head_range": [
+      25.0,
+      25.0
+    ],
+    "average_price_when_generating": 50.481077062087856,
+    "status": "optimal",
+    "wall_seconds": 126.33347562502604
+  },
+  "lp_relaxation": {
+    "status": "optimal",
+    "objective": 34152.11540161376,
+    "wall_seconds": 0.26999249996151775,
+    "fractional_on_variables": 17
+  },
+  "milp_fixed_head": {
+    "model_objective": 33832.338319785624,
+    "true_revenue": 34814.437550305774,
+    "energy_MWh": 557.6769310829187,
+    "starts": [
+      2.0,
+      3.0
+    ],
+    "hours_on": [
+      125.0,
+      106.0
+    ],
+    "spill_hm3": 0.0,
+    "final_storage": 2.5,
+    "minimum_storage_reached": 1.9345300000000014,
+    "head_range": [
+      23.877460000000003,
+      27.04123
+    ],
+    "average_price_when_generating": 63.503500999291184,
+    "status": "optimal",
+    "best_bound": 33834.50239672913,
+    "wall_seconds": 4.9349748329259455,
+    "number_of_variables": 5040,
+    "number_of_constraints": 5545,
+    "number_of_binary_variables": 2352
+  },
+  "milp_head_iterated": {
+    "model_objective": 34711.28702631912,
+    "true_revenue": 34723.354299073064,
+    "energy_MWh": 556.0722939593097,
+    "starts": [
+      2.0,
+      3.0
+    ],
+    "hours_on": [
+      124.0,
+      106.0
+    ],
+    "spill_hm3": 0.0,
+    "final_storage": 2.5,
+    "minimum_storage_reached": 1.8895299999999717,
+    "head_range": [
+      23.816379999999945,
+      27.041229999999942
+    ],
+    "average_price_when_generating": 63.52295318935246,
+    "iterations": [
+      {
+        "iteration": 1,
+        "objective": 33832.338319785624,
+        "objective_change": null,
+        "maximum_head_factor_change": 0.08164919999999998,
+        "wall_seconds": 5.354867333895527,
+        "status": "optimal"
+      },
+      {
+        "iteration": 2,
+        "objective": 34826.98675856098,
+        "objective_change": 994.648438775359,
+        "maximum_head_factor_change": 0.008064000000000293,
+        "wall_seconds": 3.2795180829707533,
+        "status": "optimal"
+      },
+      {
+        "iteration": 3,
+        "objective": 34711.69562602379,
+        "objective_change": 115.2911325371897,
+        "maximum_head_factor_change": 4.440892098500626e-16,
+        "wall_seconds": 3.390039249905385,
+        "status": "optimal"
+      },
+      {
+        "iteration": 4,
+        "objective": 34711.28702631912,
+        "objective_change": 0.4085997046713601,
+        "maximum_head_factor_change": 0.0010079999999981215,
+        "wall_seconds": 3.9839882920496166,
+        "status": "optimal"
+      }
+    ]
+  },
+  "sensitivity_startup_cost": [
+    {
+      "startup_cost_multiplier": 0,
+      "starts": [
+        9.0,
+        10.0
+      ],
+      "objective": 36110.233084473664,
+      "true_revenue": 35707.90235984161,
+      "wall_seconds": 0.9705868330784142
+    },
+    {
+      "startup_cost_multiplier": 1,
+      "starts": [
+        2.0,
+        3.0
+      ],
+      "objective": 34722.86977005859,
+      "true_revenue": 34711.69408734737,
+      "wall_seconds": 3.854903750005178
+    },
+    {
+      "startup_cost_multiplier": 5,
+      "starts": [
+        1.0,
+        1.0
+      ],
+      "objective": 33018.2266754767,
+      "true_revenue": 34234.49625968578,
+      "wall_seconds": 15.745556666981429
+    },
+    {
+      "startup_cost_multiplier": 20,
+      "starts": [
+        1.0,
+        1.0
+      ],
+      "objective": 29268.226675476682,
+      "true_revenue": 30484.496259685766,
+      "wall_seconds": 17.52081112493761
+    }
+  ],
+  "sensitivity_end_storage": [
+    {
+      "target_final_storage": 1.5,
+      "true_revenue": 34707.43825499942,
+      "energy_MWh": 580.6972805022403
+    },
+    {
+      "target_final_storage": 2.5,
+      "true_revenue": 34711.69408734737,
+      "energy_MWh": 556.0948103205384
+    },
+    {
+      "target_final_storage": 3.5,
+      "true_revenue": 33282.89058031306,
+      "energy_MWh": 512.1488049106623
+    }
+  ],
+  "solver_comparison": [
+    {
+      "solver": "highs",
+      "hours": 24,
+      "status": "optimal",
+      "objective": 3082.2748250776895,
+      "best_bound": 3082.2748250776895,
+      "wall_seconds": 0.19939745892770588,
+      "number_of_variables": 720
+    },
+    {
+      "solver": "highs",
+      "hours": 48,
+      "status": "optimal",
+      "objective": 7863.591353559314,
+      "best_bound": 7863.976503307472,
+      "wall_seconds": 1.712527959025465,
+      "number_of_variables": 1440
+    },
+    {
+      "solver": "gurobi",
+      "hours": 24,
+      "status": "optimal",
+      "objective": 3082.213189358625,
+      "best_bound": 3082.303697072625,
+      "wall_seconds": 0.1632892080815509,
+      "number_of_variables": 720
+    },
+    {
+      "solver": "gurobi",
+      "hours": 48,
+      "status": "optimal",
+      "objective": 7863.591511799982,
+      "best_bound": 7863.591511799981,
+      "wall_seconds": 0.23227908404078335,
+      "number_of_variables": 1440
+    },
+    {
+      "solver": "highs",
+      "hours": 168,
+      "status": "optimal",
+      "objective": 33832.338319785624,
+      "best_bound": 33834.50239672913,
+      "wall_seconds": 4.87744970805943,
+      "number_of_variables": 5040
+    }
+  ],
+  "inflow_noise_model": {
+    "phi_daily": 0.35430636668815424,
+    "sigma_daily": 0.15850586441524359,
+    "phi_hourly": 0.957688170937894,
+    "sigma_hourly": 0.04878387349756814,
+    "stationary_sd": 0.16950153002640406
+  },
+  "monte_carlo": {
+    "number_of_scenarios": 50,
+    "wall_seconds": 5604.588286416023,
+    "runs": [
+      {
+        "scenario": 0,
+        "mean_inflow": 14.121822607756402,
+        "status": "optimal",
+        "revenue": 34450.60980451986,
+        "run_of_river_revenue": 26646.89245176845,
+        "spill_hm3": 0.0,
+        "starts": 6
+      },
+      {
+        "scenario": 1,
+        "mean_inflow": 15.079065153988923,
+        "status": "optimal",
+        "revenue": 34543.39568330944,
+        "run_of_river_revenue": 27752.103251194167,
+        "spill_hm3": 0.0,
+        "starts": 4
+      },
+      {
+        "scenario": 2,
+        "mean_inflow": 15.162256083935578,
+        "status": "optimal",
+        "revenue": 35300.38288041278,
+        "run_of_river_revenue": 27846.211120214342,
+        "spill_hm3": 0.0,
+        "starts": 4
+      },
+      {
+        "scenario": 3,
+        "mean_inflow": 13.634795968124994,
+        "status": "optimal",
+        "revenue": 33819.81184346044,
+        "run_of_river_revenue": 25295.381299272038,
+        "spill_hm3": 0.0026225508542712106,
+        "starts": 6
+      },
+      {
+        "scenario": 4,
+        "mean_inflow": 15.152365977104274,
+        "status": "optimal",
+        "revenue": 35074.47679451079,
+        "run_of_river_revenue": 27563.784543037593,
+        "spill_hm3": 0.0,
+        "starts": 4
+      },
+      {
+        "scenario": 5,
+        "mean_inflow": 14.363303553066041,
+        "status": "optimal",
+        "revenue": 33579.343448277235,
+        "run_of_river_revenue": 26338.831769743752,
+        "spill_hm3": 0.0,
+        "starts": 5
+      },
+      {
+        "scenario": 6,
+        "mean_inflow": 14.943526878801269,
+        "status": "optimal",
+        "revenue": 34620.67555411978,
+        "run_of_river_revenue": 27915.999204057553,
+        "spill_hm3": 0.0,
+        "starts": 5
+      },
+      {
+        "scenario": 7,
+        "mean_inflow": 14.405689305137722,
+        "status": "optimal",
+        "revenue": 34275.549265646085,
+        "run_of_river_revenue": 26544.942999514875,
+        "spill_hm3": 0.0,
+        "starts": 5
+      },
+      {
+        "scenario": 8,
+        "mean_inflow": 14.997095371520283,
+        "status": "optimal",
+        "revenue": 34747.60749189519,
+        "run_of_river_revenue": 27807.88596801216,
+        "spill_hm3": 0.0,
+        "starts": 5
+      },
+      {
+        "scenario": 9,
+        "mean_inflow": 12.41122198970813,
+        "status": "optimal",
+        "revenue": 30843.81568884553,
+        "run_of_river_revenue": 22945.699248362358,
+        "spill_hm3": 0.0,
+        "starts": 8
+      },
+      {
+        "scenario": 10,
+        "mean_inflow": 12.594551815202156,
+        "status": "optimal",
+        "revenue": 31473.652885672316,
+        "run_of_river_revenue": 24015.771505280572,
+        "spill_hm3": 0.0,
+        "starts": 7
+      },
+      {
+        "scenario": 11,
+        "mean_inflow": 11.772718191027279,
+        "status": "optimal",
+        "revenue": 30055.99142751244,
+        "run_of_river_revenue": 21843.390014522156,
+        "spill_hm3": 0.0,
+        "starts": 9
+      },
+      {
+        "scenario": 12,
+        "mean_inflow": 15.487340904595593,
+        "status": "optimal",
+        "revenue": 34932.238737808584,
+        "run_of_river_revenue": 28342.822407357762,
+        "spill_hm3": 0.0,
+        "starts": 4
+      },
+      {
+        "scenario": 13,
+        "mean_inflow": 15.61354855548791,
+        "status": "optimal",
+        "revenue": 34508.37215396286,
+        "run_of_river_revenue": 28747.86731333448,
+        "spill_hm3": 0.0,
+        "starts": 4
+      },
+      {
+        "scenario": 14,
+        "mean_inflow": 14.130628295112821,
+        "status": "optimal",
+        "revenue": 32938.16622846389,
+        "run_of_river_revenue": 26853.77522522516,
+        "spill_hm3": 0.0,
+        "starts": 5
+      },
+      {
+        "scenario": 15,
+        "mean_inflow": 16.049971934649278,
+        "status": "optimal",
+        "revenue": 36240.925301895055,
+        "run_of_river_revenue": 29970.63956928421,
+        "spill_hm3": 0.0,
+        "starts": 4
+      },
+      {
+        "scenario": 16,
+        "mean_inflow": 15.538542152219039,
+        "status": "optimal",
+        "revenue": 34471.17033174438,
+        "run_of_river_revenue": 29280.954285877327,
+        "spill_hm3": 0.0,
+        "starts": 4
+      },
+      {
+        "scenario": 17,
+        "mean_inflow": 14.995892064413077,
+        "status": "optimal",
+        "revenue": 33681.66718452067,
+        "run_of_river_revenue": 28024.239804005832,
+        "spill_hm3": 0.0,
+        "starts": 4
+      },
+      {
+        "scenario": 18,
+        "mean_inflow": 15.596679924382348,
+        "status": "optimal",
+        "revenue": 34983.1276232964,
+        "run_of_river_revenue": 28710.52420131983,
+        "spill_hm3": 0.0,
+        "starts": 4
+      },
+      {
+        "scenario": 19,
+        "mean_inflow": 14.734724744198015,
+        "status": "optimal",
+        "revenue": 34874.47797811468,
+        "run_of_river_revenue": 26671.565050840298,
+        "spill_hm3": 0.0,
+        "starts": 5
+      },
+      {
+        "scenario": 20,
+        "mean_inflow": 15.720128898346399,
+        "status": "optimal",
+        "revenue": 34714.29782528149,
+        "run_of_river_revenue": 29423.051497210246,
+        "spill_hm3": 0.0,
+        "starts": 4
+      },
+      {
+        "scenario": 21,
+        "mean_inflow": 16.261967437802294,
+        "status": "optimal",
+        "revenue": 36410.47298855784,
+        "run_of_river_revenue": 30474.84717708752,
+        "spill_hm3": 0.0,
+        "starts": 4
+      },
+      {
+        "scenario": 22,
+        "mean_inflow": 14.899576013398345,
+        "status": "optimal",
+        "revenue": 35258.27499010856,
+        "run_of_river_revenue": 27246.57678817337,
+        "spill_hm3": 0.0,
+        "starts": 4
+      },
+      {
+        "scenario": 23,
+        "mean_inflow": 13.294672631177955,
+        "status": "optimal",
+        "revenue": 32374.000158211667,
+        "run_of_river_revenue": 25154.07688163609,
+        "spill_hm3": 0.0,
+        "starts": 6
+      },
+      {
+        "scenario": 24,
+        "mean_inflow": 15.175163950579051,
+        "status": "optimal",
+        "revenue": 34546.46387450688,
+        "run_of_river_revenue": 28518.132955795663,
+        "spill_hm3": 0.0,
+        "starts": 4
+      },
+      {
+        "scenario": 25,
+        "mean_inflow": 14.747414425326802,
+        "status": "optimal",
+        "revenue": 35413.725685568876,
+        "run_of_river_revenue": 27003.16740617356,
+        "spill_hm3": 0.0,
+        "starts": 6
+      },
+      {
+        "scenario": 26,
+        "mean_inflow": 14.120760430890709,
+        "status": "optimal",
+        "revenue": 33553.4579840242,
+        "run_of_river_revenue": 26519.6907416571,
+        "spill_hm3": 0.0,
+        "starts": 5
+      },
+      {
+        "scenario": 27,
+        "mean_inflow": 14.687126525351582,
+        "status": "optimal",
+        "revenue": 35116.701227460435,
+        "run_of_river_revenue": 27736.30567003611,
+        "spill_hm3": 0.0,
+        "starts": 5
+      },
+      {
+        "scenario": 28,
+        "mean_inflow": 13.549153310459815,
+        "status": "optimal",
+        "revenue": 33915.85661772989,
+        "run_of_river_revenue": 25121.054741760876,
+        "spill_hm3": 0.0,
+        "starts": 5
+      },
+      {
+        "scenario": 29,
+        "mean_inflow": 13.92424097976703,
+        "status": "optimal",
+        "revenue": 34583.73293699781,
+        "run_of_river_revenue": 25934.6312111459,
+        "spill_hm3": 0.0,
+        "starts": 6
+      },
+      {
+        "scenario": 30,
+        "mean_inflow": 14.910643671784204,
+        "status": "optimal",
+        "revenue": 34984.643366096774,
+        "run_of_river_revenue": 27651.079039723023,
+        "spill_hm3": 0.0,
+        "starts": 4
+      },
+      {
+        "scenario": 31,
+        "mean_inflow": 17.75229883613917,
+        "status": "optimal",
+        "revenue": 38030.89277995395,
+        "run_of_river_revenue": 33389.397599843884,
+        "spill_hm3": 0.0,
+        "starts": 4
+      },
+      {
+        "scenario": 32,
+        "mean_inflow": 14.057111273901656,
+        "status": "optimal",
+        "revenue": 34136.52287574268,
+        "run_of_river_revenue": 26323.27751197549,
+        "spill_hm3": 0.0,
+        "starts": 6
+      },
+      {
+        "scenario": 33,
+        "mean_inflow": 15.019108239343272,
+        "status": "optimal",
+        "revenue": 34930.593975907264,
+        "run_of_river_revenue": 27759.477442725885,
+        "spill_hm3": 0.0,
+        "starts": 5
+      },
+      {
+        "scenario": 34,
+        "mean_inflow": 17.805554555243923,
+        "status": "optimal",
+        "revenue": 36466.45484934852,
+        "run_of_river_revenue": 33361.75382653321,
+        "spill_hm3": 0.0,
+        "starts": 5
+      },
+      {
+        "scenario": 35,
+        "mean_inflow": 13.542667584712076,
+        "status": "optimal",
+        "revenue": 33550.54382080582,
+        "run_of_river_revenue": 25464.365557949488,
+        "spill_hm3": 0.0,
+        "starts": 6
+      },
+      {
+        "scenario": 36,
+        "mean_inflow": 15.207607934794028,
+        "status": "optimal",
+        "revenue": 34900.92244637005,
+        "run_of_river_revenue": 28712.8790852904,
+        "spill_hm3": 0.0,
+        "starts": 4
+      },
+      {
+        "scenario": 37,
+        "mean_inflow": 15.496690363674388,
+        "status": "optimal",
+        "revenue": 34760.97515924518,
+        "run_of_river_revenue": 28238.441911307724,
+        "spill_hm3": 0.0,
+        "starts": 4
+      },
+      {
+        "scenario": 38,
+        "mean_inflow": 15.869304672017035,
+        "status": "optimal",
+        "revenue": 36076.25542395325,
+        "run_of_river_revenue": 29089.380203532175,
+        "spill_hm3": 0.0,
+        "starts": 4
+      },
+      {
+        "scenario": 39,
+        "mean_inflow": 14.320939421485791,
+        "status": "optimal",
+        "revenue": 34367.71457640744,
+        "run_of_river_revenue": 26196.412458203158,
+        "spill_hm3": 0.0,
+        "starts": 5
+      },
+      {
+        "scenario": 40,
+        "mean_inflow": 14.496922408438767,
+        "status": "optimal",
+        "revenue": 34772.787603692166,
+        "run_of_river_revenue": 26600.892430374675,
+        "spill_hm3": 0.0,
+        "starts": 5
+      },
+      {
+        "scenario": 41,
+        "mean_inflow": 16.897780958197316,
+        "status": "optimal",
+        "revenue": 36722.61607130064,
+        "run_of_river_revenue": 31441.382056354174,
+        "spill_hm3": 0.0,
+        "starts": 5
+      },
+      {
+        "scenario": 42,
+        "mean_inflow": 15.423521744909127,
+        "status": "optimal",
+        "revenue": 35385.7329646695,
+        "run_of_river_revenue": 29301.80787777136,
+        "spill_hm3": 0.0,
+        "starts": 4
+      },
+      {
+        "scenario": 43,
+        "mean_inflow": 14.084405932092826,
+        "status": "optimal",
+        "revenue": 34581.701564812625,
+        "run_of_river_revenue": 25871.699701708887,
+        "spill_hm3": 0.0,
+        "starts": 5
+      },
+      {
+        "scenario": 44,
+        "mean_inflow": 14.091019445149351,
+        "status": "optimal",
+        "revenue": 33975.60292793849,
+        "run_of_river_revenue": 25345.126531178215,
+        "spill_hm3": 0.0,
+        "starts": 6
+      },
+      {
+        "scenario": 45,
+        "mean_inflow": 13.084460063405853,
+        "status": "optimal",
+        "revenue": 32854.23888496812,
+        "run_of_river_revenue": 24336.835405395082,
+        "spill_hm3": 0.0,
+        "starts": 7
+      },
+      {
+        "scenario": 46,
+        "mean_inflow": 13.770819724807192,
+        "status": "optimal",
+        "revenue": 34027.84510662945,
+        "run_of_river_revenue": 25686.956420531915,
+        "spill_hm3": 0.0,
+        "starts": 6
+      },
+      {
+        "scenario": 47,
+        "mean_inflow": 16.45951875734175,
+        "status": "optimal",
+        "revenue": 35302.17161665359,
+        "run_of_river_revenue": 31086.40601817041,
+        "spill_hm3": 0.0,
+        "starts": 4
+      },
+      {
+        "scenario": 48,
+        "mean_inflow": 14.288700202365336,
+        "status": "optimal",
+        "revenue": 33946.87848079168,
+        "run_of_river_revenue": 26847.96308478334,
+        "spill_hm3": 0.0,
+        "starts": 5
+      },
+      {
+        "scenario": 49,
+        "mean_inflow": 15.222416133843979,
+        "status": "optimal",
+        "revenue": 34432.77263972914,
+        "run_of_river_revenue": 28837.811408314046,
+        "spill_hm3": 0.0,
+        "starts": 4
+      }
+    ],
+    "summary": {
+      "mean_revenue": 34470.20619462905,
+      "revenue_p5": 31878.809158315024,
+      "revenue_p95": 36441.26301199271,
+      "run_of_river_mean": 27475.88323749136,
+      "mean_gain_percent": 25.93179910061883,
+      "gain_p5_percent": 15.204293567976645,
+      "gain_p95_percent": 34.738300569416076,
+      "scenarios_with_spill": 1
+    }
+  }
+}

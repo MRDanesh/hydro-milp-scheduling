@@ -1,0 +1,372 @@
+{
+  "summary": {
+    "weeks": 4,
+    "wall_seconds": 784.5003808339825,
+    "data_checks": {
+      "hours": 672,
+      "price_missing": 0,
+      "price_min": 15.2,
+      "price_max": 148.5,
+      "price_mean": 54.837440476190466,
+      "negative_price_hours": 0,
+      "inflow_missing": 0,
+      "inflow_min": 11.299999999999999,
+      "inflow_max": 26.158333333333335,
+      "inflow_mean": 14.152132936507936,
+      "index_match": true
+    },
+    "total_perfect_foresight": 131316.10635712888,
+    "total_rolling_persistence": 130543.80512919035,
+    "total_rolling_perfect_forecast": 131485.38322709384,
+    "total_run_of_river": 114714.53806960465,
+    "capture_persistence_percent": 99.41187623562476,
+    "capture_perfect_forecast_percent": 100.12890792657574,
+    "rolling_gain_vs_run_of_river_percent": 13.798832585614456
+  },
+  "weeks": [
+    {
+      "week": 1,
+      "start": "2026-11-03",
+      "mean_price": 49.52214285714285,
+      "mean_inflow": 14.756646825396826,
+      "inflow_range": [
+        13.0,
+        18.599999999999998
+      ],
+      "perfect_foresight": 32133.316020912927,
+      "perfect_foresight_final_storage": 2.5,
+      "head_iterations": [
+        {
+          "iteration": 1,
+          "objective": 32596.027168914923,
+          "objective_change": null,
+          "maximum_head_factor_change": 0.08167439999999981,
+          "wall_seconds": 11.28756133292336,
+          "status": "optimal"
+        },
+        {
+          "iteration": 2,
+          "objective": 32312.991177624186,
+          "objective_change": 283.035991290737,
+          "maximum_head_factor_change": 0.014544000000000556,
+          "wall_seconds": 15.82384754193481,
+          "status": "optimal"
+        },
+        {
+          "iteration": 3,
+          "objective": 32137.244779917375,
+          "objective_change": 175.74639770681097,
+          "maximum_head_factor_change": 0.000542400000000387,
+          "wall_seconds": 14.559932167059742,
+          "status": "optimal"
+        },
+        {
+          "iteration": 4,
+          "objective": 32132.97933751389,
+          "objective_change": 4.265442403484485,
+          "maximum_head_factor_change": 4.440892098500626e-16,
+          "wall_seconds": 24.411040207953192,
+          "status": "optimal"
+        },
+        {
+          "iteration": 5,
+          "objective": 32132.979337513883,
+          "objective_change": 7.275957614183426e-12,
+          "maximum_head_factor_change": 2.220446049250313e-16,
+          "wall_seconds": 19.87347812508233,
+          "status": "optimal"
+        }
+      ],
+      "rolling_persistence": {
+        "revenue": 32230.588939076886,
+        "energy_MWh": 535.821689430248,
+        "final_storage": 2.5023399999999993,
+        "spill_hm3": 0.0,
+        "flow_cut_m3s_hours": 0.0,
+        "starts": [
+          3.0,
+          3.0
+        ],
+        "solve_time_seconds": 12.256560708861798
+      },
+      "rolling_perfect_forecast": {
+        "revenue": 32179.353382482834,
+        "energy_MWh": 530.9054639195583,
+        "final_storage": 2.5,
+        "spill_hm3": 0.0,
+        "flow_cut_m3s_hours": 0.0,
+        "starts": [
+          3.0,
+          2.000000000000001
+        ],
+        "solve_time_seconds": 9.647197042009793
+      },
+      "run_of_river": 26918.728491135884,
+      "capture_persistence_percent": 100.30271671339693,
+      "capture_perfect_forecast_percent": 100.14326987460599,
+      "persistence_gain_vs_run_of_river_percent": 19.73295451042628
+    },
+    {
+      "week": 2,
+      "start": "2026-11-10",
+      "mean_price": 65.24142857142857,
+      "mean_inflow": 13.864682539682539,
+      "inflow_range": [
+        13.0,
+        14.4
+      ],
+      "perfect_foresight": 38961.63653919023,
+      "perfect_foresight_final_storage": 2.5,
+      "head_iterations": [
+        {
+          "iteration": 1,
+          "objective": 39649.94450398495,
+          "objective_change": null,
+          "maximum_head_factor_change": 0.1188648000000001,
+          "wall_seconds": 2.8997204590123147,
+          "status": "optimal"
+        },
+        {
+          "iteration": 2,
+          "objective": 38961.14950917691,
+          "objective_change": 688.7949948080422,
+          "maximum_head_factor_change": 0.00576479999999957,
+          "wall_seconds": 2.7283375420374796,
+          "status": "optimal"
+        },
+        {
+          "iteration": 3,
+          "objective": 38961.4886579586,
+          "objective_change": 0.33914878169161966,
+          "maximum_head_factor_change": 0.000571200000000438,
+          "wall_seconds": 3.0577430829871446,
+          "status": "optimal"
+        }
+      ],
+      "rolling_persistence": {
+        "revenue": 38953.663374356875,
+        "energy_MWh": 498.82452772526517,
+        "final_storage": 2.49187,
+        "spill_hm3": 0.0,
+        "flow_cut_m3s_hours": 0.0,
+        "starts": [
+          2.0,
+          2.0
+        ],
+        "solve_time_seconds": 9.63103520986624
+      },
+      "rolling_perfect_forecast": {
+        "revenue": 38947.38029706855,
+        "energy_MWh": 498.83334589473657,
+        "final_storage": 2.4999999999999982,
+        "spill_hm3": 0.0,
+        "flow_cut_m3s_hours": 0.0,
+        "starts": [
+          2.0,
+          2.0
+        ],
+        "solve_time_seconds": 8.22469924914185
+      },
+      "run_of_river": 33612.43682311419,
+      "capture_persistence_percent": 99.97953585747011,
+      "capture_perfect_forecast_percent": 99.96340953977295,
+      "persistence_gain_vs_run_of_river_percent": 15.890625780424504
+    },
+    {
+      "week": 3,
+      "start": "2026-11-17",
+      "mean_price": 47.107261904761906,
+      "mean_inflow": 12.739533730158728,
+      "inflow_range": [
+        11.9,
+        14.699999999999996
+      ],
+      "perfect_foresight": 25206.604016803285,
+      "perfect_foresight_final_storage": 2.5,
+      "head_iterations": [
+        {
+          "iteration": 1,
+          "objective": 25632.76235409279,
+          "objective_change": null,
+          "maximum_head_factor_change": 0.06971759999999994,
+          "wall_seconds": 17.10598424996715,
+          "status": "optimal"
+        },
+        {
+          "iteration": 2,
+          "objective": 25488.01510594115,
+          "objective_change": 144.7472481516379,
+          "maximum_head_factor_change": 0.04176240000000975,
+          "wall_seconds": 16.873793457983993,
+          "status": "optimal"
+        },
+        {
+          "iteration": 3,
+          "objective": 25070.699712131835,
+          "objective_change": 417.31539380931645,
+          "maximum_head_factor_change": 0.02570400000000017,
+          "wall_seconds": 9.94159637496341,
+          "status": "optimal"
+        },
+        {
+          "iteration": 4,
+          "objective": 24839.049077624146,
+          "objective_change": 231.65063450768866,
+          "maximum_head_factor_change": 0.027000000000000357,
+          "wall_seconds": 5.752855791011825,
+          "status": "optimal"
+        },
+        {
+          "iteration": 5,
+          "objective": 25131.5355251584,
+          "objective_change": 292.4864475342547,
+          "maximum_head_factor_change": 0.06130679999999977,
+          "wall_seconds": 5.523670791066252,
+          "status": "optimal"
+        },
+        {
+          "iteration": 6,
+          "objective": 25790.712877249367,
+          "objective_change": 659.1773520909665,
+          "maximum_head_factor_change": 0.056952000000000114,
+          "wall_seconds": 10.17644750000909,
+          "status": "optimal"
+        },
+        {
+          "iteration": 7,
+          "objective": 25242.844413561073,
+          "objective_change": 547.8684636882936,
+          "maximum_head_factor_change": 0.040248000000000506,
+          "wall_seconds": 12.636600458994508,
+          "status": "optimal"
+        },
+        {
+          "iteration": 8,
+          "objective": 24848.257292120838,
+          "objective_change": 394.58712144023593,
+          "maximum_head_factor_change": 0.029664000000000357,
+          "wall_seconds": 12.844357708003372,
+          "status": "optimal"
+        },
+        {
+          "iteration": 9,
+          "objective": 25130.5784914912,
+          "objective_change": 282.3211993703626,
+          "maximum_head_factor_change": 0.0619896000000002,
+          "wall_seconds": 4.858060583006591,
+          "status": "optimal"
+        },
+        {
+          "iteration": 10,
+          "objective": 25800.126387846205,
+          "objective_change": 669.5478963550049,
+          "maximum_head_factor_change": 0.05882160000000014,
+          "wall_seconds": 9.843416415969841,
+          "status": "optimal"
+        }
+      ],
+      "rolling_persistence": {
+        "revenue": 25066.76331589489,
+        "energy_MWh": 452.5890433941337,
+        "final_storage": 2.507349999999999,
+        "spill_hm3": 0.0,
+        "flow_cut_m3s_hours": 0.0,
+        "starts": [
+          3.0,
+          2.0
+        ],
+        "solve_time_seconds": 24.970238207955845
+      },
+      "rolling_perfect_forecast": {
+        "revenue": 25434.4510187899,
+        "energy_MWh": 458.51180564388045,
+        "final_storage": 2.4999999999999996,
+        "spill_hm3": 0.0,
+        "flow_cut_m3s_hours": 0.0,
+        "starts": [
+          3.0,
+          2.0
+        ],
+        "solve_time_seconds": 24.55374120885972
+      },
+      "run_of_river": 22474.539944340242,
+      "capture_persistence_percent": 99.44522197113433,
+      "capture_perfect_forecast_percent": 100.90391788530786,
+      "persistence_gain_vs_run_of_river_percent": 11.534044202793327
+    },
+    {
+      "week": 4,
+      "start": "2026-11-24",
+      "mean_price": 57.47892857142857,
+      "mean_inflow": 15.24766865079365,
+      "inflow_range": [
+        11.299999999999999,
+        26.158333333333335
+      ],
+      "perfect_foresight": 35014.54978022243,
+      "perfect_foresight_final_storage": 2.5,
+      "head_iterations": [
+        {
+          "iteration": 1,
+          "objective": 37187.75817492344,
+          "objective_change": null,
+          "maximum_head_factor_change": 0.11955120000000008,
+          "wall_seconds": 12.24334575003013,
+          "status": "optimal"
+        },
+        {
+          "iteration": 2,
+          "objective": 34991.59521753675,
+          "objective_change": 2196.1629573866885,
+          "maximum_head_factor_change": 0.02937600000000018,
+          "wall_seconds": 18.550018499954604,
+          "status": "optimal"
+        },
+        {
+          "iteration": 3,
+          "objective": 35015.788649572416,
+          "objective_change": 24.193432035666774,
+          "maximum_head_factor_change": 0.00020640000002392078,
+          "wall_seconds": 37.526047667022794,
+          "status": "optimal"
+        },
+        {
+          "iteration": 4,
+          "objective": 35012.95492513575,
+          "objective_change": 2.833724436663033,
+          "maximum_head_factor_change": 0.001440000000000441,
+          "wall_seconds": 31.70855791703798,
+          "status": "optimal"
+        }
+      ],
+      "rolling_persistence": {
+        "revenue": 34292.78949986171,
+        "energy_MWh": 514.9220845140604,
+        "final_storage": 2.9664700000000006,
+        "spill_hm3": 0.0,
+        "flow_cut_m3s_hours": 0.0,
+        "starts": [
+          5.0,
+          5.0
+        ],
+        "solve_time_seconds": 25.450002916855738
+      },
+      "rolling_perfect_forecast": {
+        "revenue": 34924.198528752575,
+        "energy_MWh": 525.9679696199789,
+        "final_storage": 2.499999999999999,
+        "spill_hm3": 0.0,
+        "flow_cut_m3s_hours": 6.394884621840902e-14,
+        "starts": [
+          3.999999999999999,
+          5.0
+        ],
+        "solve_time_seconds": 37.467299000010826
+      },
+      "run_of_river": 31708.83281101433,
+      "capture_persistence_percent": 97.9386846756819,
+      "capture_perfect_forecast_percent": 99.74196083617535,
+      "persistence_gain_vs_run_of_river_percent": 8.149012309118557
+    }
+  ]
+}
