@@ -1,0 +1,873 @@
+{
+  "local_inflow_fraction": 0.25,
+  "travel_time_hours": 3,
+  "plant_A_alone_true_revenue": {
+    "old": 34837.064210828445,
+    "new": 35973.4777954131
+  },
+  "energy_per_hm3_MWh": {
+    "A": 62.67500000000001,
+    "B": 40.112
+  },
+  "main_week": {
+    "name": "main week",
+    "first_day": "2026-11-04",
+    "with_run_of_river": true,
+    "separate": {
+      "revenue": 58991.88471185519,
+      "leftover_credit": 325.13283,
+      "A": {
+        "revenue": 35705.55260939486,
+        "energy_MWh": 577.8564666971353,
+        "average_price": 63.34713673556667,
+        "starts": 7,
+        "spill_hm3": 0.0,
+        "final_storage": 2.5
+      },
+      "B": {
+        "revenue": 23286.332102460336,
+        "energy_MWh": 420.5227223855094,
+        "average_price": 56.04056772194149,
+        "starts": 3,
+        "spill_hm3": 0.1165074999999999,
+        "final_storage": 1.0
+      },
+      "score": 59317.017541855195,
+      "water_in_river_at_end_hm3": 0.15092999999999998
+    },
+    "run_of_river": {
+      "revenue": 50013.76825161697,
+      "leftover_credit": 0.0,
+      "A": {
+        "revenue": 27629.22246162479,
+        "energy_MWh": 552.2707534020266,
+        "average_price": 50.48107706208744,
+        "starts": 2,
+        "spill_hm3": 0.0,
+        "final_storage": 2.5
+      },
+      "B": {
+        "revenue": 22384.54578999218,
+        "energy_MWh": 445.8765685821463,
+        "average_price": 50.652013093689405,
+        "starts": 2,
+        "spill_hm3": 0.0010124999999993611,
+        "final_storage": 0.75
+      },
+      "score": 50013.76825161697,
+      "water_in_river_at_end_hm3": 0.1531800000000003
+    },
+    "together": {
+      "revenue": 59095.93082226123,
+      "leftover_credit": 325.13283,
+      "A": {
+        "revenue": 35526.279077363324,
+        "energy_MWh": 575.7960859885343,
+        "average_price": 63.00195496307296,
+        "starts": 6,
+        "spill_hm3": 0.0,
+        "final_storage": 2.5
+      },
+      "B": {
+        "revenue": 23569.65174489791,
+        "energy_MWh": 428.34873540583914,
+        "average_price": 55.678118723291085,
+        "starts": 3,
+        "spill_hm3": 6.250000000025853e-05,
+        "final_storage": 1.0
+      },
+      "score": 59421.06365226123,
+      "water_in_river_at_end_hm3": 0.15093
+    },
+    "together_solves": [
+      {
+        "status": "optimal",
+        "objective": 59411.87824496967,
+        "best_bound": 59441.259485140596,
+        "seconds": 40.53379762498662,
+        "score": 59420.3669535251
+      },
+      {
+        "status": "optimal",
+        "objective": 59414.86259224746,
+        "best_bound": 59442.40923333455,
+        "seconds": 52.029825874837115,
+        "score": 59421.06365226123
+      }
+    ],
+    "gain_over_run_of_river_percent": 18.809411347124637,
+    "gain_of_planning_together_percent": 0.17540684733958756,
+    "seconds": 129.22005212516524
+  },
+  "other_cases": [
+    {
+      "name": "week 2026-11-03",
+      "first_day": "2026-11-03",
+      "with_run_of_river": true,
+      "separate": {
+        "revenue": 56352.31829051474,
+        "leftover_credit": 329.52008,
+        "A": {
+          "revenue": 33883.82021546158,
+          "energy_MWh": 571.9525639085343,
+          "average_price": 60.72849814345118,
+          "starts": 7,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 22468.49807505316,
+          "energy_MWh": 420.8516250451433,
+          "average_price": 54.14853292442134,
+          "starts": 3,
+          "spill_hm3": 0.09582499999999974,
+          "final_storage": 1.0
+        },
+        "score": 56681.83837051474,
+        "water_in_river_at_end_hm3": 0.14742000000000055
+      },
+      "run_of_river": {
+        "revenue": 48671.5972978638,
+        "leftover_credit": 0.0,
+        "A": {
+          "revenue": 26918.715424215996,
+          "energy_MWh": 548.6558431613923,
+          "average_price": 49.51868418582405,
+          "starts": 2,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 21752.881873647806,
+          "energy_MWh": 441.88335946618736,
+          "average_price": 49.68026381479438,
+          "starts": 2,
+          "spill_hm3": 0.0010124999999993611,
+          "final_storage": 0.75
+        },
+        "score": 48671.5972978638,
+        "water_in_river_at_end_hm3": 0.15551999999999966
+      },
+      "together": {
+        "revenue": 56512.54148835406,
+        "leftover_credit": 329.52008,
+        "A": {
+          "revenue": 33813.12292985526,
+          "energy_MWh": 568.1177382860753,
+          "average_price": 61.01397755054897,
+          "starts": 7,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 22699.4185584988,
+          "energy_MWh": 425.4207532343205,
+          "average_price": 54.10976870190386,
+          "starts": 3,
+          "spill_hm3": 0.0,
+          "final_storage": 1.0
+        },
+        "score": 56842.06156835406,
+        "water_in_river_at_end_hm3": 0.14741999999999997
+      },
+      "together_solves": [
+        {
+          "status": "optimal",
+          "objective": 56837.80199398661,
+          "best_bound": 56866.16968571142,
+          "seconds": 61.75815408304334,
+          "score": 56835.43466401422
+        },
+        {
+          "status": "optimal",
+          "objective": 56844.61218429751,
+          "best_bound": 56863.01697312983,
+          "seconds": 18.564250292023644,
+          "score": 56842.06156835405
+        }
+      ],
+      "gain_over_run_of_river_percent": 16.786924457169718,
+      "gain_of_planning_together_percent": 0.28267113849056447,
+      "seconds": 120.40776029205881
+    },
+    {
+      "name": "week 2026-11-10",
+      "first_day": "2026-11-10",
+      "with_run_of_river": true,
+      "separate": {
+        "revenue": 68695.85787482419,
+        "leftover_credit": 485.22985,
+        "A": {
+          "revenue": 40534.27049112183,
+          "energy_MWh": 539.58863455646,
+          "average_price": 77.43726945892469,
+          "starts": 10,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 28161.58738370235,
+          "energy_MWh": 398.6543511476134,
+          "average_price": 71.64499095891364,
+          "starts": 4,
+          "spill_hm3": 0.0,
+          "final_storage": 1.0
+        },
+        "score": 69181.08772482419,
+        "water_in_river_at_end_hm3": 0.15552000000000002
+      },
+      "run_of_river": {
+        "revenue": 60587.629785691,
+        "leftover_credit": 0.0,
+        "A": {
+          "revenue": 33612.43682311457,
+          "energy_MWh": 518.1375232057712,
+          "average_price": 65.16114990904892,
+          "starts": 1,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 26975.19296257643,
+          "energy_MWh": 417.06833139983644,
+          "average_price": 65.15765143655567,
+          "starts": 2,
+          "spill_hm3": 0.0,
+          "final_storage": 0.75
+        },
+        "score": 60587.629785691,
+        "water_in_river_at_end_hm3": 0.1420199999999996
+      },
+      "together": {
+        "revenue": 68996.54665496765,
+        "leftover_credit": 485.22985,
+        "A": {
+          "revenue": 40394.45630423043,
+          "energy_MWh": 534.222561846357,
+          "average_price": 77.76619572308266,
+          "starts": 9,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 28602.090350737228,
+          "energy_MWh": 400.5972123685898,
+          "average_price": 72.09758195761681,
+          "starts": 3,
+          "spill_hm3": 0.0,
+          "final_storage": 1.0
+        },
+        "score": 69481.77650496765,
+        "water_in_river_at_end_hm3": 0.15552000000000002
+      },
+      "together_solves": [
+        {
+          "status": "optimal",
+          "objective": 69481.66499397208,
+          "best_bound": 69495.74325099308,
+          "seconds": 15.751877750037238,
+          "score": 69480.49902307245
+        },
+        {
+          "status": "optimal",
+          "objective": 69477.87928501608,
+          "best_bound": 69495.57043754845,
+          "seconds": 11.855101624969393,
+          "score": 69481.77650496765
+        }
+      ],
+      "gain_over_run_of_river_percent": 14.6798063412231,
+      "gain_of_planning_together_percent": 0.434640145207732,
+      "seconds": 124.80151854082942
+    },
+    {
+      "name": "week 2026-11-17",
+      "first_day": "2026-11-17",
+      "with_run_of_river": true,
+      "separate": {
+        "revenue": 44973.20928767346,
+        "leftover_credit": 359.30324,
+        "A": {
+          "revenue": 26361.07033735087,
+          "energy_MWh": 491.02610574285137,
+          "average_price": 55.41674876162533,
+          "starts": 7,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 18612.13895032259,
+          "energy_MWh": 364.88411610087576,
+          "average_price": 51.885346922277705,
+          "starts": 3,
+          "spill_hm3": 0.0,
+          "final_storage": 1.0
+        },
+        "score": 45332.51252767346,
+        "water_in_river_at_end_hm3": 0.14472000000000002
+      },
+      "run_of_river": {
+        "revenue": 40197.14688012953,
+        "leftover_credit": 0.0,
+        "A": {
+          "revenue": 22474.539944340275,
+          "energy_MWh": 480.71984112730985,
+          "average_price": 47.0638779778357,
+          "starts": 1,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 17722.606935789256,
+          "energy_MWh": 380.8714450199364,
+          "average_price": 47.05684075331799,
+          "starts": 2,
+          "spill_hm3": 0.0,
+          "final_storage": 0.75
+        },
+        "score": 40197.14688012953,
+        "water_in_river_at_end_hm3": 0.12851999999999997
+      },
+      "together": {
+        "revenue": 45048.44441700402,
+        "leftover_credit": 359.30324,
+        "A": {
+          "revenue": 26284.430050336858,
+          "energy_MWh": 487.30393230007286,
+          "average_price": 55.78536976302745,
+          "starts": 7,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 18764.01436666717,
+          "energy_MWh": 366.1377601613776,
+          "average_price": 52.12249716679253,
+          "starts": 3,
+          "spill_hm3": 0.0,
+          "final_storage": 1.0
+        },
+        "score": 45407.74765700402,
+        "water_in_river_at_end_hm3": 0.14472000000000002
+      },
+      "together_solves": [
+        {
+          "status": "optimal",
+          "objective": 45408.47700115816,
+          "best_bound": 45430.722629159165,
+          "seconds": 48.743598208995536,
+          "score": 45407.74765700403
+        },
+        {
+          "status": "optimal",
+          "objective": 45402.721299019395,
+          "best_bound": 45423.65531480443,
+          "seconds": 38.86392899998464,
+          "score": 45404.985784578996
+        }
+      ],
+      "gain_over_run_of_river_percent": 12.96261347207761,
+      "gain_of_planning_together_percent": 0.16596284903607206,
+      "seconds": 190.07513900008053
+    },
+    {
+      "name": "week 2026-11-24",
+      "first_day": "2026-11-24",
+      "with_run_of_river": true,
+      "separate": {
+        "revenue": 61863.12812901119,
+        "leftover_credit": 396.00572000000005,
+        "A": {
+          "revenue": 35287.25090569563,
+          "energy_MWh": 543.8023720474376,
+          "average_price": 66.9126373404665,
+          "starts": 9,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 26575.877223315554,
+          "energy_MWh": 438.63838839972595,
+          "average_price": 61.04316888679386,
+          "starts": 2,
+          "spill_hm3": 0.0007175000000000827,
+          "final_storage": 1.0
+        },
+        "score": 62259.13384901119,
+        "water_in_river_at_end_hm3": 0.12852
+      },
+      "run_of_river": {
+        "revenue": 55852.57647819938,
+        "leftover_credit": 0.0,
+        "A": {
+          "revenue": 31708.83142611821,
+          "energy_MWh": 567.824239971234,
+          "average_price": 56.28296429849005,
+          "starts": 2,
+          "spill_hm3": 0.009210000000000135,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 24143.74505208117,
+          "energy_MWh": 431.75074336079496,
+          "average_price": 56.38379418315947,
+          "starts": 2,
+          "spill_hm3": 0.4223100000000007,
+          "final_storage": 0.75
+        },
+        "score": 55852.57647819938,
+        "water_in_river_at_end_hm3": 0.22281000000000034
+      },
+      "together": {
+        "revenue": 62121.78641847049,
+        "leftover_credit": 396.00572000000005,
+        "A": {
+          "revenue": 35185.54111178901,
+          "energy_MWh": 535.1962013338268,
+          "average_price": 67.61173009376127,
+          "starts": 8,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 26936.245306681478,
+          "energy_MWh": 440.3036100159913,
+          "average_price": 61.63075816184183,
+          "starts": 2,
+          "spill_hm3": 0.0,
+          "final_storage": 1.0
+        },
+        "score": 62517.79213847049,
+        "water_in_river_at_end_hm3": 0.12852
+      },
+      "together_solves": [
+        {
+          "status": "optimal",
+          "objective": 62515.760689933406,
+          "best_bound": 62544.47312438888,
+          "seconds": 24.423116416903213,
+          "score": 62517.79213847049
+        },
+        {
+          "status": "optimal",
+          "objective": 62511.74299339928,
+          "best_bound": 62541.04135076528,
+          "seconds": 18.881578875007108,
+          "score": 62516.526997849665
+        }
+      ],
+      "gain_over_run_of_river_percent": 11.933586739499313,
+      "gain_of_planning_together_percent": 0.41545436543750647,
+      "seconds": 66.13664266699925
+    },
+    {
+      "name": "travel time 1 h",
+      "first_day": "2026-11-04",
+      "travel_time": 1,
+      "with_run_of_river": false,
+      "separate": {
+        "revenue": 59178.3329868006,
+        "leftover_credit": 325.13283,
+        "A": {
+          "revenue": 35887.234322755976,
+          "energy_MWh": 579.8154417490571,
+          "average_price": 63.61892365522872,
+          "starts": 8,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 23291.098664044624,
+          "energy_MWh": 418.8334535653818,
+          "average_price": 56.277975083872015,
+          "starts": 3,
+          "spill_hm3": 0.17350749999999918,
+          "final_storage": 1.0
+        },
+        "score": 59503.4658168006,
+        "water_in_river_at_end_hm3": 0.05031
+      },
+      "together": {
+        "revenue": 59325.31471497098,
+        "leftover_credit": 325.13283,
+        "A": {
+          "revenue": 35775.726640150504,
+          "energy_MWh": 576.1603254618904,
+          "average_price": 63.395074297885614,
+          "starts": 6,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 23549.588074820473,
+          "energy_MWh": 425.86817897259743,
+          "average_price": 55.955314934093245,
+          "starts": 3,
+          "spill_hm3": 0.03991499999999999,
+          "final_storage": 1.0
+        },
+        "score": 59650.44754497098,
+        "water_in_river_at_end_hm3": 0.05031
+      },
+      "together_solves": [
+        {
+          "status": "optimal",
+          "objective": 59643.638188008386,
+          "best_bound": 59653.45402702906,
+          "seconds": 9.989133791998029,
+          "score": 59650.44754497097
+        },
+        {
+          "status": "optimal",
+          "objective": 59643.91135751679,
+          "best_bound": 59651.450930672814,
+          "seconds": 15.203857209067792,
+          "score": 59648.99388802255
+        }
+      ],
+      "gain_of_planning_together_percent": 0.24701372626412255,
+      "seconds": 46.178896999917924
+    },
+    {
+      "name": "travel time 6 h",
+      "first_day": "2026-11-04",
+      "travel_time": 6,
+      "with_run_of_river": false,
+      "separate": {
+        "revenue": 58546.480655761196,
+        "leftover_credit": 325.13283,
+        "A": {
+          "revenue": 35381.86752745854,
+          "energy_MWh": 577.436855245186,
+          "average_price": 62.83261485284458,
+          "starts": 7,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 23164.613128302655,
+          "energy_MWh": 419.9366076102173,
+          "average_price": 55.92418641934864,
+          "starts": 3,
+          "spill_hm3": 0.13276749999999893,
+          "final_storage": 1.0
+        },
+        "score": 58871.6134857612,
+        "water_in_river_at_end_hm3": 0.30186
+      },
+      "together": {
+        "revenue": 58711.615475527906,
+        "leftover_credit": 325.13283,
+        "A": {
+          "revenue": 35222.53104541029,
+          "energy_MWh": 574.3010890202178,
+          "average_price": 62.63705873652609,
+          "starts": 6,
+          "spill_hm3": 0.0005100000000002325,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 23489.08443011762,
+          "energy_MWh": 427.92843955724186,
+          "average_price": 55.63800446343738,
+          "starts": 3,
+          "spill_hm3": 0.0,
+          "final_storage": 1.0
+        },
+        "score": 59036.74830552791,
+        "water_in_river_at_end_hm3": 0.30186
+      },
+      "together_solves": [
+        {
+          "status": "optimal",
+          "objective": 59029.766204893596,
+          "best_bound": 59058.114048169955,
+          "seconds": 52.78705845796503,
+          "score": 59036.7483055279
+        },
+        {
+          "status": "optimal",
+          "objective": 59028.721737809385,
+          "best_bound": 59057.407624195286,
+          "seconds": 43.506425000028685,
+          "score": 59032.75582973813
+        }
+      ],
+      "gain_of_planning_together_percent": 0.28049990477438946,
+      "seconds": 114.75714266602881
+    },
+    {
+      "name": "travel time 12 h",
+      "first_day": "2026-11-04",
+      "travel_time": 12,
+      "with_run_of_river": false,
+      "separate": {
+        "revenue": 58189.57141357503,
+        "leftover_credit": 325.13283,
+        "A": {
+          "revenue": 35087.86309827474,
+          "energy_MWh": 572.8332517326298,
+          "average_price": 62.5624699506831,
+          "starts": 6,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 23101.70831530029,
+          "energy_MWh": 421.69811742774635,
+          "average_price": 55.446556076472184,
+          "starts": 3,
+          "spill_hm3": 0.03412750000000295,
+          "final_storage": 1.0
+        },
+        "score": 58514.70424357503,
+        "water_in_river_at_end_hm3": 0.60372
+      },
+      "together": {
+        "revenue": 58403.44476925757,
+        "leftover_credit": 325.13283,
+        "A": {
+          "revenue": 34932.702382385265,
+          "energy_MWh": 569.6830717864372,
+          "average_price": 62.37275450534321,
+          "starts": 5,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 23470.742386872305,
+          "energy_MWh": 428.8351975321933,
+          "average_price": 55.47758794935739,
+          "starts": 3,
+          "spill_hm3": 8.750000000014302e-05,
+          "final_storage": 1.0
+        },
+        "score": 58728.57759925757,
+        "water_in_river_at_end_hm3": 0.60372
+      },
+      "together_solves": [
+        {
+          "status": "optimal",
+          "objective": 58720.62400206259,
+          "best_bound": 58745.96707005351,
+          "seconds": 16.466176667017862,
+          "score": 58728.577599257565
+        },
+        {
+          "status": "optimal",
+          "objective": 58719.15462567409,
+          "best_bound": 58748.408778961995,
+          "seconds": 32.97096295794472,
+          "score": 58723.421835983936
+        }
+      ],
+      "gain_of_planning_together_percent": 0.36550360878910837,
+      "seconds": 67.78346554096788
+    },
+    {
+      "name": "reservoir B 0.1 hm3",
+      "first_day": "2026-11-04",
+      "usable_storage": 0.1,
+      "with_run_of_river": false,
+      "separate": {
+        "revenue": 57673.95799580796,
+        "leftover_credit": 65.02656599999992,
+        "A": {
+          "revenue": 35705.55260939486,
+          "energy_MWh": 577.8564666971353,
+          "average_price": 63.34713673556667,
+          "starts": 7,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 21968.405386413106,
+          "energy_MWh": 391.6621410914412,
+          "average_price": 57.21361100658801,
+          "starts": 4,
+          "spill_hm3": 1.0021850000000008,
+          "final_storage": 0.6
+        },
+        "score": 57738.98456180796,
+        "water_in_river_at_end_hm3": 0.15092999999999998
+      },
+      "together": {
+        "revenue": 58168.885295665066,
+        "leftover_credit": 65.02656599999992,
+        "A": {
+          "revenue": 35233.312044276696,
+          "energy_MWh": 580.1628045874102,
+          "average_price": 61.936600830229196,
+          "starts": 6,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 22935.573251388374,
+          "energy_MWh": 412.6222179306959,
+          "average_price": 56.36044847031087,
+          "starts": 3,
+          "spill_hm3": 0.47227750000001706,
+          "final_storage": 0.6
+        },
+        "score": 58233.91186166507,
+        "water_in_river_at_end_hm3": 0.15093
+      },
+      "together_solves": [
+        {
+          "status": "optimal",
+          "objective": 58224.72678956202,
+          "best_bound": 58242.81470574783,
+          "seconds": 13.831466041039675,
+          "score": 58233.82599458635
+        },
+        {
+          "status": "optimal",
+          "objective": 58221.14931341097,
+          "best_bound": 58241.95259704074,
+          "seconds": 11.687760083004832,
+          "score": 58233.91186166507
+        }
+      ],
+      "gain_of_planning_together_percent": 0.8571804710685527,
+      "seconds": 59.81901600002311
+    },
+    {
+      "name": "reservoir B 0.25 hm3",
+      "first_day": "2026-11-04",
+      "usable_storage": 0.25,
+      "with_run_of_river": false,
+      "separate": {
+        "revenue": 58557.815571616484,
+        "leftover_credit": 162.566415,
+        "A": {
+          "revenue": 35705.55260939486,
+          "energy_MWh": 577.8564666971353,
+          "average_price": 63.34713673556667,
+          "starts": 7,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 22852.262962221626,
+          "energy_MWh": 409.9857089910886,
+          "average_price": 56.71481335152352,
+          "starts": 4,
+          "spill_hm3": 0.5117850000000005,
+          "final_storage": 0.75
+        },
+        "score": 58720.381986616485,
+        "water_in_river_at_end_hm3": 0.15092999999999998
+      },
+      "together": {
+        "revenue": 58801.777248211314,
+        "leftover_credit": 162.566415,
+        "A": {
+          "revenue": 35403.344279209385,
+          "energy_MWh": 575.5314664903651,
+          "average_price": 62.81731996284277,
+          "starts": 6,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 23398.43296900193,
+          "energy_MWh": 426.52108063992796,
+          "average_price": 55.60905203891949,
+          "starts": 3,
+          "spill_hm3": 0.07659999999999954,
+          "final_storage": 0.75
+        },
+        "score": 58964.343663211315,
+        "water_in_river_at_end_hm3": 0.15093
+      },
+      "together_solves": [
+        {
+          "status": "optimal",
+          "objective": 58957.70918561036,
+          "best_bound": 58973.34475598858,
+          "seconds": 10.3783788329456,
+          "score": 58964.343663211315
+        },
+        {
+          "status": "optimal",
+          "objective": 58957.82791256749,
+          "best_bound": 58973.11681431797,
+          "seconds": 8.707611708901823,
+          "score": 58963.48215416769
+        }
+      ],
+      "gain_of_planning_together_percent": 0.415463367813973,
+      "seconds": 38.86735870805569
+    },
+    {
+      "name": "reservoir B 1.0 hm3",
+      "first_day": "2026-11-04",
+      "usable_storage": 1.0,
+      "with_run_of_river": false,
+      "separate": {
+        "revenue": 59326.90409048433,
+        "leftover_credit": 650.26566,
+        "A": {
+          "revenue": 35705.55260939486,
+          "energy_MWh": 577.8564666971353,
+          "average_price": 63.34713673556667,
+          "starts": 7,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 23621.35148108947,
+          "energy_MWh": 426.03043640638947,
+          "average_price": 56.10245052606999,
+          "starts": 3,
+          "spill_hm3": 0.0,
+          "final_storage": 1.5
+        },
+        "score": 59977.169750484325,
+        "water_in_river_at_end_hm3": 0.15092999999999998
+      },
+      "together": {
+        "revenue": 59405.071888403676,
+        "leftover_credit": 650.26566,
+        "A": {
+          "revenue": 35592.36410874885,
+          "energy_MWh": 576.2225668837015,
+          "average_price": 63.07001182771068,
+          "starts": 6,
+          "spill_hm3": 0.0,
+          "final_storage": 2.5
+        },
+        "B": {
+          "revenue": 23812.707779654826,
+          "energy_MWh": 429.1780143456514,
+          "average_price": 56.13686389874352,
+          "starts": 3,
+          "spill_hm3": 0.0,
+          "final_storage": 1.5
+        },
+        "score": 60055.33754840367,
+        "water_in_river_at_end_hm3": 0.15093
+      },
+      "together_solves": [
+        {
+          "status": "optimal",
+          "objective": 60051.20157173355,
+          "best_bound": 60075.05195119388,
+          "seconds": 2.818187874974683,
+          "score": 60055.33754840368
+        },
+        {
+          "status": "optimal",
+          "objective": 60046.94605476634,
+          "best_bound": 60076.350335750256,
+          "seconds": 3.2740854169242084,
+          "score": 60050.58349203685
+        }
+      ],
+      "gain_of_planning_together_percent": 0.13032925402205464,
+      "seconds": 16.78451812500134
+    }
+  ],
+  "wall_seconds": 192.649675082881
+}

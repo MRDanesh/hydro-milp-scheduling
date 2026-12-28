@@ -7,7 +7,6 @@ import json
 import re
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 
@@ -120,21 +119,6 @@ def load_four_week_inflow():
     return hourly_flow.reindex(required_hours).interpolate(limit_direction="both")
 
 
-def load_daily_flow_history():
-    """Return daily flows from Oct–Dec 2025 for the uncertainty model."""
-
-    file_path = RAW_DATA_FOLDER / "hydat_02GA003_2025Q4.json"
-    contents = json.loads(file_path.read_text())
-
-    date_and_flow = {
-        pd.Timestamp(feature["properties"]["DATE"]): feature["properties"][
-            "DISCHARGE"
-        ]
-        for feature in contents["features"]
-    }
-    return pd.Series(date_and_flow).sort_index().astype(float)
-
-
 def check_input_data(prices, inflows):
     """Return simple checks that are useful before optimization."""
 
@@ -151,66 +135,3 @@ def check_input_data(prices, inflows):
         "inflow_mean": float(inflows.mean()),
         "index_match": bool((prices.index == inflows.index).all()),
     }
-
-
-def fit_hourly_ar1(daily_flows):
-    """Fit a simple AR(1) model to log-flow anomalies.
-
-    AR(1) means that the current error depends partly on the previous error:
-
-        error[t] = phi * error[t-1] + random_noise[t]
-
-    The historical data are daily, so the fitted daily parameters are
-    converted to equivalent hourly parameters.
-    """
-
-    log_flow = np.log(daily_flows)
-    seven_day_average = log_flow.rolling(
-        7, center=True, min_periods=3
-    ).mean()
-    anomalies = (log_flow - seven_day_average).dropna().values
-
-    phi_daily = float(np.corrcoef(anomalies[:-1], anomalies[1:])[0, 1])
-    daily_residual = anomalies[1:] - phi_daily * anomalies[:-1]
-    sigma_daily = float(np.std(daily_residual))
-
-    phi_hourly = phi_daily ** (1 / 24)
-    sigma_hourly = sigma_daily * np.sqrt(
-        (1 - phi_hourly**2) / (1 - phi_daily**2)
-    )
-
-    return {
-        "phi_daily": phi_daily,
-        "sigma_daily": sigma_daily,
-        "phi_hourly": phi_hourly,
-        "sigma_hourly": float(sigma_hourly),
-        "stationary_sd": float(sigma_daily / np.sqrt(1 - phi_daily**2)),
-    }
-
-
-def make_inflow_scenarios(base_inflow, number_of_scenarios, ar1, seed=0):
-    """Create positive hourly inflow scenarios around a base series."""
-
-    random_generator = np.random.default_rng(seed)
-    number_of_hours = len(base_inflow)
-    scenarios = np.empty((number_of_scenarios, number_of_hours))
-
-    stationary_hourly_sd = ar1["sigma_hourly"] / np.sqrt(
-        1 - ar1["phi_hourly"] ** 2
-    )
-
-    for scenario in range(number_of_scenarios):
-        error = random_generator.normal(0, stationary_hourly_sd)
-
-        for hour in range(number_of_hours):
-            error = (
-                ar1["phi_hourly"] * error
-                + ar1["sigma_hourly"] * random_generator.normal()
-            )
-
-            # The -0.5*variance term keeps the mean close to the base inflow.
-            scenarios[scenario, hour] = base_inflow.iloc[hour] * np.exp(
-                error - 0.5 * stationary_hourly_sd**2
-            )
-
-    return scenarios

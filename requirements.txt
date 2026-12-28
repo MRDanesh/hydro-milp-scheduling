@@ -3,6 +3,3 @@ highspy
 numpy
 pandas
 matplotlib
-
-# Optional: only used in the HiGHS-versus-Gurobi comparison.
-gurobipy

@@ -1,175 +1,185 @@
-# Hydropower scheduling with mixed-integer linear programming
+# Scheduling a hydropower cascade with mixed-integer linear programming
 
-A small hydro plant with a reservoir and two turbines sells electricity into the Ontario
-day-ahead market. Every hour it decides which turbines run and how much water goes
-through each one. Holding water back when prices are low and releasing it when prices are
-high earns more than passing the river straight through (run-of-river). This repository
-writes that decision as a mixed-integer linear program (MILP) in Pyomo, solves it with
-HiGHS (and Gurobi for comparison), and tests it on real prices and river flows from
-November 2026.
+Two hydro plants sit on the same river and sell electricity into the Ontario day-ahead
+market. The water that leaves the upper plant (A) reaches the reservoir of the lower plant
+(B) three hours later, so the same water makes electricity twice. Every hour the plants
+decide which of their four turbines run and how much water goes through each one. This
+repository writes that decision as a mixed-integer linear program (MILP) in Pyomo, solves it
+with HiGHS, and tests it on real prices and river flows from November 2026. It compares three
+ways to run the river: without using the reservoirs (run-of-river), with each plant planning
+for itself, and with one joint plan for both plants.
 
 **Main results (week of Nov 4–10, 2026)**
 
-| | Weekly revenue |
-|---|---|
-| Run-of-river | $27,629 |
-| Optimized MILP (head iterated, re-scored with the nonlinear model) | **$34,723 (+25.7%)** |
-| 50 Monte Carlo inflow scenarios, mean gain over run-of-river | +25.9% (5th–95th percentile 15.2–34.7%) |
-| Four-week back-test, daily re-planning with a persistence forecast | 99.4% of perfect-foresight revenue |
+| | Plant A | Plant B | Water left in B | Total |
+|---|---|---|---|---|
+| Run-of-river | $27,629 | $22,385 | $0 | $50,014 |
+| Separate plans | $35,706 | $23,286 | $325 | $59,317 |
+| One joint plan | $35,526 | $23,570 | $325 | **$59,421** |
 
-The full-week MILP has 5,040 variables (2,352 binary) and solves in about 5 s with HiGHS.
+Using the reservoirs raises the weekly revenue by 18.8%. Planning both plants together adds
+0.18% this week, 0.17–0.43% in the four weeks of November, and up to 0.86% when reservoir B is
+small. The joint model has 8,736 variables (2,688 binary); one solve takes about 40–50 s with
+HiGHS.
 
-![Optimized schedule](results/figures/schedule.png)
+![The cascade](results/cascade/figures/system.png)
 
 ## Data
 
 | Input | Source | File(s) |
 |---|---|---|
 | Hourly electricity price ($/MWh) | IESO, *Day-Ahead Hourly Ontario Zonal Energy Price* report | `data/raw/DA_YYYYMMDD.xml` |
-| River inflow (m³/s), 5-minute | Water Survey of Canada real-time data, station 02GA003, Grand River at Galt | `data/raw/realtime_02GA003_*.json` |
-| Daily river flow, Oct–Dec 2025 | Water Survey of Canada HYDAT daily means, same station | `data/raw/hydat_02GA003_2025Q4.json` |
+| River inflow to plant A (m³/s), 5-minute | Water Survey of Canada real-time data, station 02GA003, Grand River at Galt | `data/raw/realtime_02GA003_*.json` |
 
 Real-time flow timestamps are in UTC and are converted to EST (UTC−5), averaged to hourly
-values and gap-filled by linear interpolation. Prices are treated as known.
+values and gap-filled by linear interpolation. Prices and inflows are treated as known for the
+whole week. In the main week the price is $15–148/MWh (mean $50.6) and the inflow 13.0–18.6
+m³/s.
 
-The plant itself is **hypothetical**, sized so that the Grand River flow fits its turbines.
+Two inputs are **assumed**: side streams between the plants add a quarter of the flow at Galt,
+$I^B_t = 0.25\,I^A_t$, and the water needs $\tau = 3$ hours to travel from A to B.
 
-## The plant
+## The plants
 
-**Reservoir:** storage $S$ between 1 and 4 hm³ (1 hm³ = 10⁶ m³), starting and ending the week
-at 2.5 hm³. The net head grows linearly with storage, from 22 m when empty to 28 m when full:
+Both plants are **hypothetical**, sized so that the river fits their turbines.
 
-$$h(S) = h_{\min} + (h_{\max}-h_{\min})\,\frac{S-S_{\min}}{S_{\max}-S_{\min}} = 22 + 2\,(S-1)\ \text{m}.$$
-
-**Turbines:**
-
-| | Unit 1 | Unit 2 |
+| | Plant A (upstream) | Plant B (downstream) |
 |---|---|---|
-| Flow range when on, $[\underline q_u,\ \overline q_u]$ | 5–15 m³/s | 3–10 m³/s |
-| Peak efficiency $\eta^{\max}_u$, at $q = 0.8\,\overline q_u$ | 0.92 | 0.91 |
-| Start-up cost $C^{su}_u$ | $150 | $100 |
-| Minimum up / down time | 3 h / 2 h | 3 h / 2 h |
+| Storage limits $[S^{\min}, S^{\max}]$ | 1.0–4.0 hm³ | 0.5–1.0 hm³ |
+| Storage at start and end of the week | 2.5 hm³ | 0.75 hm³ |
+| Head $[h^{\min}, h^{\max}]$, reference head $h^{\text{ref}}$ | 22–28 m, 25 m | 15.5–16.5 m, 16 m |
+| Unit 1: flow when on, start-up cost | 5–15 m³/s, $150 | 5–14 m³/s, $120 |
+| Unit 2: flow when on, start-up cost | 3–10 m³/s, $100 | 3–9 m³/s, $80 |
+| Power at full flow and reference head | 5.4 MW | 3.2 MW |
 
-Efficiency is a parabola that peaks at 80% of the maximum flow, and power follows from
-$\rho g q h$ (with $q$ in m³/s and $h$ in m, $G = 9.81\times10^{-3}$ converts to MW):
+Every unit stays on for at least 3 h after a start and off for at least 2 h after a stop. The
+head grows linearly with storage, and power follows from the efficiency curve:
 
-$$\eta_u(q) = \eta^{\max}_u - 0.8\left(\frac{q}{\overline q_u} - 0.8\right)^2, \qquad
-p_u(q,h) = G\,\eta_u(q)\,q\,h\ \ \text{[MW]}.$$
+$$h_p(S) = h^{\min}_p + (h^{\max}_p - h^{\min}_p)\,\frac{S - S^{\min}_p}{S^{\max}_p - S^{\min}_p},\qquad
+\eta(q) = \eta^{\max} - 0.8\left(\frac{q}{q^{\max}} - 0.8\right)^2,\qquad
+P = G\,\eta(q)\,q\,h,$$
 
-At 25 m head the plant is about 5.4 MW (3.27 + 2.15 MW).
+with $\eta^{\max} = 0.92$ (unit 1) and 0.91 (unit 2), and $G = 9.81\times10^{-3}$ MW per (m³/s·m).
 
 ## The optimization model
 
-**Indices:** hours $t = 1,\dots,T$ ($T = 168$), units $u \in \{1,2\}$.
-
-**Inputs:** price $\lambda_t$ ($/MWh), inflow $I_t$ (m³/s), and $C = 0.0036$ hm³, the volume
-of 1 m³/s flowing for one hour.
+**Indices:** plants $p \in \{A, B\}$, units $u \in \{1, 2\}$, hours $t = 1,\dots,T$ ($T = 168$).
 
 **Decision variables**
 
 | Symbol | Meaning | Type | Name in code |
 |---|---|---|---|
-| $q_{u,t}$ | turbine flow (m³/s) | continuous | `flow` |
-| $p_{u,t}$ | power (MW) | continuous | `power_mw` |
-| $S_t$ | storage at the end of hour $t$ (hm³) | continuous | `storage` |
-| $s_t$ | spill (m³/s) | continuous | `spill` |
-| $x_{u,t}$ | 1 if the unit is on | binary | `is_on` |
-| $y_{u,t}$ | 1 if the unit starts | binary | `started` |
-| $z_{u,t}$ | 1 if the unit stops | binary | `stopped` |
+| $q_{p,u,t}$ | turbine flow (m³/s) | continuous | `flow` |
+| $P_{p,u,t}$ | power (MW) | continuous | `power_mw` |
+| $x_{p,u,t}$ | 1 if the unit is on | binary | `is_on` |
+| $y_{p,u,t}$, $z_{p,u,t}$ | the unit starts / stops (become 0 or 1 by themselves) | continuous in [0, 1] | `started`, `stopped` |
+| $\delta_{p,u,t,i}$ | used part of piece $i$ of the power curve | continuous in [0, 1] | `fill` |
+| $w_{p,u,t,i}$ | 1 if piece $i$ is full | binary | `full` |
+| $S_{p,t}$ | storage at the end of hour $t$ (hm³) | continuous | `storage` |
+| $s_{p,t}$ | spill (m³/s) | continuous | `spill` |
 
-**Objective: maximize revenue minus start-up costs**
+**Objective:** energy revenue minus start-up costs, plus a value for water left in B, plus the
+head benefit $H$ (below):
 
-$$\max \sum_{t}\sum_{u}\lambda_t\,p_{u,t} \;-\; \sum_{t}\sum_{u} C^{su}_u\,y_{u,t}$$
+$$\max \sum_{t}\sum_{p,u}\Big(\lambda_t P_{p,u,t} - K_{p,u}\,y_{p,u,t}\Big) + \sum_p V_p\big(S_{p,T} - S^{\text{end}}_p\big) + H .$$
+
+$V_A = 0$. $V_B$ is the 25th-percentile price of the week times the 40 MWh that 1 hm³ makes at
+plant B (about $1,300/hm³), because the small reservoir B cannot always return exactly to its
+target when a lot of water arrives late.
 
 **Constraints**
 
 | | Equation | Meaning |
 |---|---|---|
-| Water balance | $S_t = S_{t-1} + C\,\big(I_t - \sum_u q_{u,t} - s_t\big)$ | storage changes by inflow minus outflow |
-| Storage limits | $1 \le S_t \le 4$ | |
-| End of week | $S_T \ge 2.5$ | do not empty the reservoir at the end |
-| On/off flow limits | $\underline q_u\,x_{u,t} \le q_{u,t} \le \overline q_u\,x_{u,t}$ | flow is 0, or between min and max |
-| Start/stop logic | $y_{u,t} - z_{u,t} = x_{u,t} - x_{u,t-1},\quad y_{u,t}+z_{u,t}\le 1$ | a start is an off→on change |
-| Minimum up time | $\sum_{k=t-2}^{t} y_{u,k} \le x_{u,t}$ | on for at least 3 h after a start |
-| Minimum down time | $\sum_{k=t-1}^{t} z_{u,k} \le 1 - x_{u,t}$ | off for at least 2 h after a stop |
-| Power curve | $p_{u,t} = f_t\,\hat p_u(q_{u,t})$ | piecewise-linear curve times a head factor |
+| Release of A | $R^A_t = \sum_u q_{A,u,t} + s_{A,t}$ | turbines plus spill |
+| Water balance A | $S_{A,t} = S_{A,t-1} + C\big(I^A_t - R^A_t\big)$ | $C = 0.0036$ hm³ per (m³/s·h) |
+| Water balance B | $S_{B,t} = S_{B,t-1} + C\big(I^B_t + R^A_{t-\tau} - \sum_u q_{B,u,t} - s_{B,t}\big)$ | the cascade: B receives A's release $\tau$ hours later; $R^A_{t-\tau} = R^0$ for $t \le \tau$ |
+| Storage limits | $S^{\min}_p \le S_{p,t} \le S^{\max}_p$ | |
+| End of week | $S_{p,T} \ge S^{\text{end}}_p$ | |
+| Water in the river | $\sum_{t=T-\tau+1}^{T} R^A_t = \tau R^0$ | the same water travels between the plants at the end as at the start |
+| Start/stop logic | $y - z = x_{t} - x_{t-1},\quad y + z \le 1$ | a start is an off→on change |
+| Minimum up / down time | $\sum_{k=t-2}^{t} y_k \le x_t,\quad \sum_{k=t-1}^{t} z_k \le 1 - x_t$ | on ≥ 3 h, off ≥ 2 h |
+| Flow on the curve | $q = q^{(0)}x + \sum_{i=1}^{4}\big(q^{(i)} - q^{(i-1)}\big)\delta_i$ | 0 when off, $q^{\min}$ to $q^{\max}$ when on |
+| Power on the curve | $P = f_{p,t}\big[P^{(0)}x + \sum_{i=1}^{4}\big(P^{(i)} - P^{(i-1)}\big)\delta_i\big]$ | piecewise-linear curve times a head factor |
+| Pieces in order | $\delta_1 \le x,\quad \delta_{i+1} \le w_i \le \delta_i$ | piece $i+1$ only after piece $i$ is full |
+
+$R^0$, the flow that left A before the week, is the river flow of the first hour.
 
 ### Linearizing the power curve
 
-$\hat p_u$ is the power curve at the reference head of 25 m, replaced by straight segments
-between six breakpoints: 0, $\underline q_u$, and four equal steps up to $\overline q_u$.
-Because efficiency rises and then falls, the curve is not concave, so the segments must be
-filled in order. Pyomo's incremental (`INC`) formulation does this with fill fractions
-$\delta_i \in [0,1]$ and ordering binaries $w_i$:
+At the reference head, the curve between $q^{\min}$ and $q^{\max}$ is replaced by four straight
+pieces with equally spaced breakpoints $q^{(i)}$ and powers $P^{(i)} = G\,\eta(q^{(i)})\,q^{(i)}\,h^{\text{ref}}$.
+Because efficiency rises and then falls, the second piece is steeper than the first (the curve
+is not concave). The binaries $w$ stop the solver from filling a steeper piece first.
 
-$$q = \sum_i \big(q^{(i)}-q^{(i-1)}\big)\,\delta_i,\qquad
-\hat p = \sum_i \big(P^{(i)}-P^{(i-1)}\big)\,\delta_i,\qquad
-\delta_{i+1} \le w_i \le \delta_i .$$
+### Head: successive linearization with a head benefit
 
-### Head: fixed-point iteration
+True power is proportional to $h(S)$, so it is a product of flow and storage, which an MILP
+cannot hold. The model is solved a few times. In each solve the head factor
+$f_{p,t} = h_p(\bar S_{p,t})/h^{\text{ref}}_p$, with $\bar S_{p,t} = \tfrac12(S_{p,t-1} + S_{p,t})$, is fixed
+at the value of the previous solution (1 in the first solve). The objective also contains a
+linear estimate of the extra revenue a fuller reservoir would give:
 
-True power is $G\,\eta(q)\,q\,h(S)$, a product of two decisions, which an MILP cannot hold.
-The head in each hour is therefore fixed as a factor $f_t = h(\bar S_t)/25$, where
-$\bar S_t = \tfrac12(S_{t-1}+S_t)$, and updated by iteration:
+$$H = \sum_p\sum_t \lambda_t\,\hat P_{p,t}\,\frac{h_p(\bar S_{p,t})/h^{\text{ref}}_p - \hat f_{p,t}}{\hat f_{p,t}},$$
 
-1. start with $f_t = 1$ (25 m everywhere) and solve;
-2. compute the head from the storage path of the solution and update $f_t$;
-3. solve again; stop when the objective changes by less than $10^{-4}$ (relative).
+where $\hat P$ and $\hat f$ are the plant power and head factor of the previous solution. $H$ is
+linear in storage because $h$ is. After every solve the schedule is re-scored with the exact
+nonlinear power and head (`evaluate_true_revenue`), the factors are updated, and the loop stops
+when the re-scored revenue changes by less than 0.02% (at most 6 solves). The best re-scored
+schedule is kept. For plant A alone, $H$ raises the re-scored revenue by 3.3% compared with
+updating the head only between solves. This is a heuristic: it does not guarantee the global
+optimum of the nonlinear problem.
 
-It converges in four solves. Every schedule is then re-scored with the true nonlinear power
-and the true head (`evaluate_true_revenue`). The fixed-head model underestimates its revenue
-by 2.8% (its schedule keeps the reservoir mostly above the starting level, at up to 27 m of
-head, while the model assumes 25 m); after iteration the model and the true revenue agree
-within $12. The iteration is a heuristic: it makes the revenue estimate consistent, but it
-does not guarantee a better schedule (here the fixed-head schedule re-scores 0.3% higher).
+## Strategies and results
 
-## Studies
+`run_cascade.py` compares:
 
-`run_project.py` (one week, Nov 4–10):
+1. **Run-of-river:** both storages fixed, every plant passes its inflow straight through.
+2. **Separate plans:** A plans for itself; B then plans with A's releases, delayed by $\tau$, known for the whole week.
+3. **One joint plan:** one model for all four units, started from the separate plans, so it is never worse.
 
-1. **Run-of-river:** storage fixed, so outflow equals inflow every hour.
-2. **LP relaxation:** binaries allowed in [0, 1], an upper bound on the fixed-head MILP ($34,152, 1% above it).
-3. **MILP with fixed head** (25 m).
-4. **MILP with head iteration.**
-5. **Start-up cost** × 0, 1, 5 and 20: from 19 starts down to 2.
-6. **End-of-week storage** 1.5, 2.5 and 3.5 hm³: keeping 1 hm³ more costs about $1,430; keeping 1 hm³ less earns nothing extra.
-7. **HiGHS vs Gurobi** on 24 h and 48 h windows (same optimum; similar time on 24 h, Gurobi about 7× faster on 48 h) and HiGHS
-   on the full week. The pip licence of `gurobipy` is limited to 2,000 variables, so Gurobi is
-   not run on the full week.
-8. **Monte Carlo:** 50 inflow scenarios from a log-AR(1) model fitted to daily flows of
-   Oct–Dec 2025. With $a_d$ the log-flow anomaly about a 7-day moving average,
-   $a_d = \phi_d a_{d-1} + \varepsilon_d$ gives $\phi_d = 0.354$, $\sigma_d = 0.159$; the hourly
-   model keeps the same daily correlation and stationary variance,
-   $\phi_h = \phi_d^{1/24}$, $\sigma_h = \sigma_d\sqrt{(1-\phi_h^2)/(1-\phi_d^2)}$, and
-   scenarios are $I^{(k)}_t = I_t\exp(e_t - \tfrac12 s_0^2)$ with $e_t = \phi_h e_{t-1} + \sigma_h\xi_t$.
+All plans return reservoir A to its target and leave the same water in the river.
 
-`run_backtest.py` (four weeks, Nov 3–30): every day at midnight, forecast the inflow as the
-last observed value (persistence), optimize to the end of the week with a soft end-storage
-target, apply only the first 24 hours to the **actual** inflow (cutting flow or spilling if
-needed), and carry the real storage and unit status into the next day. This is compared with
-perfect foresight, the same loop with a perfect forecast, and run-of-river.
+![Joint plan for Nov 4-10](results/cascade/figures/schedule.png)
 
 | Week starting | Nov 3 | Nov 10 | Nov 17 | Nov 24 | Total |
 |---|---|---|---|---|---|
-| Run-of-river | $26,919 | $33,612 | $22,475 | $31,709 | $114,715 |
-| Rolling horizon, persistence | $32,231 | $38,954 | $25,067 | $34,293 | $130,544 |
-| Perfect foresight | $32,133 | $38,962 | $25,207 | $35,015 | $131,316 |
+| Run-of-river | $48,672 | $60,588 | $40,197 | $55,853 | $205,309 |
+| Separate plans | $56,682 | $69,181 | $45,333 | $62,259 | $233,455 |
+| One joint plan | $56,842 | $69,482 | $45,408 | $62,518 | $234,249 |
+| Gain of the joint plan | 0.28% | 0.43% | 0.17% | 0.42% | 0.34% |
 
-The rolling horizon captures 99.4% of perfect foresight. The only week with a visible loss is
-the last one, when a rain event raised the inflow and the persistence forecast kept more water
-than needed (the week ends at 2.97 hm³ instead of 2.5).
+In the main week, plant A gives up $179 in the joint plan by timing some releases for B, and B
+gains $283 because it no longer spills the 0.12 hm³ it spills under the separate plans. The
+gain is small because the separate plans already give B a perfect view of A's releases. It
+grows when B has little storage to absorb A's large releases: 0.13% with 1 hm³ of usable
+storage, 0.86% with 0.1 hm³ (where the separate plans spill 1.0 hm³ at B and the joint plan
+halves this). A travel time of 1 to 12 h gives 0.18–0.37%. The solver tolerance is 0.05%, so
+differences below about 0.1% are not meaningful.
+
+![When planning together helps](results/cascade/figures/when_it_matters.png)
+
+## Checks
+
+`test_cascade.py`:
+
+1. the travel-time delay shifts water correctly;
+2. with plant B removed, the model gives the optimum of the single-plant model (fixed head, Nov 4–10);
+3. the saved plans are replayed hour by hour **without Pyomo**: delayed water balance, storage limits, end targets, flow limits and minimum up/down times;
+4. the separate and joint plans leave the same water in reservoir A and in the river;
+5. the joint plan is never worse than the separate plans, and every solve is optimal.
 
 ## Files
 
 | File | Content |
 |---|---|
-| `data_inputs.py` | load prices and inflows, data checks, AR(1) fit, inflow scenarios |
-| `plant.py` | plant data, head, efficiency and power equations, power-curve breakpoints |
-| `optimization.py` | Pyomo model, solver call, schedule extraction, true-revenue check, head iteration |
-| `charts.py` | figures |
-| `run_project.py` | the eight cases of the weekly study |
-| `run_backtest.py` | the four-week rolling-horizon back-test |
-| `results/` | `results.json`, `backtest.json`, hourly schedules (CSV) and figures |
+| `data_inputs.py` | load prices and inflows, data checks |
+| `cascade_plants.py` | data of both plants, head, power and water-value formulas, power-curve breakpoints |
+| `cascade_model.py` | Pyomo model for one or two plants, travel time, head benefit, true-revenue re-scoring, head iteration |
+| `run_cascade.py` | the study: four weeks, travel time and reservoir size |
+| `cascade_charts.py` | figures, redrawn from the saved results |
+| `test_cascade.py` | the five checks |
+| `results/cascade/` | results (`cascade.json`), hourly schedules of the main week (CSV) and figures |
 
 ## Running
 
@@ -178,22 +188,24 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-python run_project.py               # full study, about 1.5-2 h (50 scenarios)
-python run_project.py --scenarios 3 # quick test
-python run_backtest.py              # four-week back-test, about 7 min
+python run_cascade.py          # full study, about 3-4 min with 6 processes
+python run_cascade.py --quick  # main week only, prints the result (about 1 min)
+python test_cascade.py         # the checks
+python cascade_charts.py       # redraw the figures
 ```
 
-HiGHS (installed with `highspy`) is enough for every case. Gurobi is optional and only used
-in the solver comparison; if it is missing, that comparison records an error and the study
-continues.
+The earlier single-plant version of this project (one reservoir, Monte Carlo inflow scenarios
+and a rolling-horizon back-test) is kept on the
+[`single-plant`](https://github.com/MRDanesh/hydro-milp-scheduling/tree/single-plant) branch.
 
 ## Limitations
 
-- The plant is hypothetical; the river flows and prices are real.
-- Prices are assumed known for the whole week.
-- The end-of-week storage is a fixed target, not a value for leftover water.
-- Head iteration is a heuristic and does not guarantee the global optimum of the nonlinear
-  problem.
+- The plants are hypothetical; the river flows at Galt and the prices are real.
+- The side-stream inflow is assumed, and the travel time is constant.
+- Prices and inflows are assumed known for the whole week.
+- End-of-week storage is a fixed target for A; only extra water in B has a value.
+- The level of reservoir B does not affect the head of plant A (no tailwater effect).
+- Head iteration is a heuristic and does not guarantee the global optimum.
 - No ramping limits or environmental minimum flows.
 
 Data: IESO public market reports; Environment and Climate Change Canada hydrometric data,
