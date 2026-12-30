@@ -1,0 +1,1315 @@
+{
+ "weeks": [
+  "2026-11-03",
+  "2026-11-10",
+  "2026-11-17",
+  "2026-11-24"
+ ],
+ "end_penalty_per_hm3": 100000.0,
+ "perfect_foresight_by_week": {
+  "2026-11-03": {
+   "run_of_river": 48671.5972978638,
+   "separate": 56681.83837051474,
+   "together": 56842.06156835406
+  },
+  "2026-11-10": {
+   "run_of_river": 60587.629785691,
+   "separate": 69181.08772482419,
+   "together": 69481.77650496765
+  },
+  "2026-11-17": {
+   "run_of_river": 40197.14688012953,
+   "separate": 45332.51252767346,
+   "together": 45407.74765700402
+  },
+  "2026-11-24": {
+   "run_of_river": 55852.57647819938,
+   "separate": 62259.13384901119,
+   "together": 62517.79213847049
+  }
+ },
+ "totals": {
+  "perfect_foresight": {
+   "separate": 233454.57247202357,
+   "together": 234249.3778687962
+  },
+  "run_of_river": 205308.9504418837,
+  "daily_loop": {
+   "persistence": {
+    "separate": 232744.84843322152,
+    "together": 233573.56806563158
+   },
+   "perfect": {
+    "separate": 233395.5589020201,
+    "together": 234258.6124188319
+   }
+  }
+ },
+ "runs": [
+  {
+   "week": "2026-11-03",
+   "forecast": "perfect",
+   "strategy": "separate",
+   "revenue": {
+    "A": 33883.510495607836,
+    "B": 22464.322695678115,
+    "total": 56347.83319128595
+   },
+   "end_water_change_hm3": {
+    "A": 0.0,
+    "B": 0.25,
+    "river": 0.0
+   },
+   "end_water_value": 329.52008,
+   "score": 56677.35327128595,
+   "spill_hm3": {
+    "A": 0.0,
+    "B": 0.11491500000000142
+   },
+   "starts": 10,
+   "flow_cut_hm3": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "hours_below_minimum_flow": 0,
+   "daily_plans": [
+    {
+     "day": 0,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 1,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 2,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 3,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 4,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 5,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 6,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    }
+   ],
+   "seconds": 68.45639612502418
+  },
+  {
+   "week": "2026-11-10",
+   "forecast": "perfect",
+   "strategy": "separate",
+   "revenue": {
+    "A": 40533.119477818385,
+    "B": 28152.387158053505,
+    "total": 68685.50663587189
+   },
+   "end_water_change_hm3": {
+    "A": -1.7763568394002505e-15,
+    "B": 0.25,
+    "river": 0.0
+   },
+   "end_water_value": 485.2298499999912,
+   "score": 69170.73648587188,
+   "spill_hm3": {
+    "A": 0.0,
+    "B": 8.881784197001252e-16
+   },
+   "starts": 14,
+   "flow_cut_hm3": {
+    "A": 0.0,
+    "B": 2.0463630789890885e-16
+   },
+   "hours_below_minimum_flow": 0,
+   "daily_plans": [
+    {
+     "day": 0,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 1,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 2,
+     "planned_storage_end": {
+      "A": 2.4999999999999996,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 3,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 4,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 5,
+     "planned_storage_end": {
+      "A": 2.499999999999998,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 6,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    }
+   ],
+   "seconds": 146.87216429202817
+  },
+  {
+   "week": "2026-11-17",
+   "forecast": "perfect",
+   "strategy": "separate",
+   "revenue": {
+    "A": 26360.68243311523,
+    "B": 18566.594771711643,
+    "total": 44927.277204826874
+   },
+   "end_water_change_hm3": {
+    "A": 0.0,
+    "B": 0.25,
+    "river": 0.0
+   },
+   "end_water_value": 359.30324,
+   "score": 45286.580444826875,
+   "spill_hm3": {
+    "A": 0.0,
+    "B": 6.661338147750938e-16
+   },
+   "starts": 11,
+   "flow_cut_hm3": {
+    "A": 0.0,
+    "B": 3.836930773104541e-17
+   },
+   "hours_below_minimum_flow": 0,
+   "daily_plans": [
+    {
+     "day": 0,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 1,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 2,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 3,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 4,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 5,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 6,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    }
+   ],
+   "seconds": 173.09788629203103
+  },
+  {
+   "week": "2026-11-24",
+   "forecast": "perfect",
+   "strategy": "separate",
+   "revenue": {
+    "A": 35287.25090569563,
+    "B": 26577.632074339766,
+    "total": 61864.8829800354
+   },
+   "end_water_change_hm3": {
+    "A": -4.440892098500626e-16,
+    "B": 0.25,
+    "river": 0.0
+   },
+   "end_water_value": 396.00571999999823,
+   "score": 62260.8887000354,
+   "spill_hm3": {
+    "A": 0.0,
+    "B": 0.0007175000000006378
+   },
+   "starts": 11,
+   "flow_cut_hm3": {
+    "A": 0.0,
+    "B": 2.3021584638627245e-16
+   },
+   "hours_below_minimum_flow": 0,
+   "daily_plans": [
+    {
+     "day": 0,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 1,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 2,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 3,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 4,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 5,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 6,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    }
+   ],
+   "seconds": 36.965159208048135
+  },
+  {
+   "week": "2026-11-03",
+   "forecast": "perfect",
+   "strategy": "together",
+   "revenue": {
+    "A": 33788.47326825425,
+    "B": 22732.280494994397,
+    "total": 56520.75376324865
+   },
+   "end_water_change_hm3": {
+    "A": 0.0,
+    "B": 0.24999999999999978,
+    "river": 0.0
+   },
+   "end_water_value": 329.5200799999997,
+   "score": 56850.27384324865,
+   "spill_hm3": {
+    "A": 0.0,
+    "B": 6.661338147750938e-16
+   },
+   "starts": 10,
+   "flow_cut_hm3": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "hours_below_minimum_flow": 0,
+   "daily_plans": [
+    {
+     "day": 0,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 1,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 2,
+     "planned_storage_end": {
+      "A": 2.4999999999999996,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 3,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 4,
+     "planned_storage_end": {
+      "A": 2.499999999999999,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 5,
+     "planned_storage_end": {
+      "A": 2.5000000000000004,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 6,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    }
+   ],
+   "seconds": 266.0726947921794
+  },
+  {
+   "week": "2026-11-10",
+   "forecast": "perfect",
+   "strategy": "together",
+   "revenue": {
+    "A": 40382.02866008034,
+    "B": 28611.24525995213,
+    "total": 68993.27392003247
+   },
+   "end_water_change_hm3": {
+    "A": 0.0,
+    "B": 0.2499999999999999,
+    "river": 0.0
+   },
+   "end_water_value": 485.2298499999998,
+   "score": 69478.50377003248,
+   "spill_hm3": {
+    "A": 0.0,
+    "B": 2.0816681711721685e-16
+   },
+   "starts": 12,
+   "flow_cut_hm3": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "hours_below_minimum_flow": 0,
+   "daily_plans": [
+    {
+     "day": 0,
+     "planned_storage_end": {
+      "A": 2.4999999999999982,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 1,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 2,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 3,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 4,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 5,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 6,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    }
+   ],
+   "seconds": 211.09887112514116
+  },
+  {
+   "week": "2026-11-17",
+   "forecast": "perfect",
+   "strategy": "together",
+   "revenue": {
+    "A": 26292.742755163898,
+    "B": 18758.81289323727,
+    "total": 45051.55564840117
+   },
+   "end_water_change_hm3": {
+    "A": 0.0,
+    "B": 0.25,
+    "river": 0.0
+   },
+   "end_water_value": 359.30324,
+   "score": 45410.85888840117,
+   "spill_hm3": {
+    "A": 0.0,
+    "B": 2.2065682614424986e-15
+   },
+   "starts": 11,
+   "flow_cut_hm3": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "hours_below_minimum_flow": 0,
+   "daily_plans": [
+    {
+     "day": 0,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 1,
+     "planned_storage_end": {
+      "A": 2.4999999999999996,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 2,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 3,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 4,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 5,
+     "planned_storage_end": {
+      "A": 2.5000000000000004,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 6,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    }
+   ],
+   "seconds": 434.86986291594803
+  },
+  {
+   "week": "2026-11-24",
+   "forecast": "perfect",
+   "strategy": "together",
+   "revenue": {
+    "A": 35178.33816675439,
+    "B": 26944.63203039523,
+    "total": 62122.97019714962
+   },
+   "end_water_change_hm3": {
+    "A": 0.0,
+    "B": 0.25,
+    "river": 0.0
+   },
+   "end_water_value": 396.00572000000005,
+   "score": 62518.97591714962,
+   "spill_hm3": {
+    "A": 0.0,
+    "B": 8.881784197001252e-16
+   },
+   "starts": 10,
+   "flow_cut_hm3": {
+    "A": 0.0,
+    "B": 2.3021584638627245e-16
+   },
+   "hours_below_minimum_flow": 0,
+   "daily_plans": [
+    {
+     "day": 0,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 1,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 2,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 3,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 4,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 5,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 6,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    }
+   ],
+   "seconds": 409.84415862499736
+  },
+  {
+   "week": "2026-11-03",
+   "forecast": "persistence",
+   "strategy": "separate",
+   "revenue": {
+    "A": 33403.15102856037,
+    "B": 22382.14112514088,
+    "total": 55785.29215370125
+   },
+   "end_water_change_hm3": {
+    "A": 0.002340000000000675,
+    "B": 0.25,
+    "river": 0.0
+   },
+   "end_water_value": 337.42361911880226,
+   "score": 56122.715772820055,
+   "spill_hm3": {
+    "A": 0.16356000000001103,
+    "B": 0.25959499999999924
+   },
+   "starts": 11,
+   "flow_cut_hm3": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "hours_below_minimum_flow": 0,
+   "daily_plans": [
+    {
+     "day": 0,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 1,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 2,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 3,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 4,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 5,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 6,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    }
+   ],
+   "seconds": 64.15477654081769
+  },
+  {
+   "week": "2026-11-10",
+   "forecast": "persistence",
+   "strategy": "separate",
+   "revenue": {
+    "A": 40520.364234153036,
+    "B": 28164.22494594137,
+    "total": 68684.58918009441
+   },
+   "end_water_change_hm3": {
+    "A": -0.008130000000000415,
+    "B": 0.24796749999999934,
+    "river": 0.0
+   },
+   "end_water_value": 440.84951484437164,
+   "score": 69125.43869493878,
+   "spill_hm3": {
+    "A": 0.0,
+    "B": 0.005362499999998661
+   },
+   "starts": 14,
+   "flow_cut_hm3": {
+    "A": 0.0,
+    "B": 0.0023400000000003912
+   },
+   "hours_below_minimum_flow": 0,
+   "daily_plans": [
+    {
+     "day": 0,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 1,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 2,
+     "planned_storage_end": {
+      "A": 2.4999999999999996,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 3,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 4,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 5,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 6,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    }
+   ],
+   "seconds": 137.18094004201703
+  },
+  {
+   "week": "2026-11-17",
+   "forecast": "persistence",
+   "strategy": "separate",
+   "revenue": {
+    "A": 26307.605132632376,
+    "B": 18546.57026765438,
+    "total": 44854.17540028675
+   },
+   "end_water_change_hm3": {
+    "A": 0.007349999999997969,
+    "B": 0.25,
+    "river": 0.0
+   },
+   "end_water_value": 386.3722478434925,
+   "score": 45240.54764813025,
+   "spill_hm3": {
+    "A": 0.0,
+    "B": 0.011940000000000506
+   },
+   "starts": 11,
+   "flow_cut_hm3": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "hours_below_minimum_flow": 0,
+   "daily_plans": [
+    {
+     "day": 0,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 1,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 2,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 3,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 4,
+     "planned_storage_end": {
+      "A": 2.4999999999999987,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 5,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 6,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    }
+   ],
+   "seconds": 112.6977430828847
+  },
+  {
+   "week": "2026-11-24",
+   "forecast": "persistence",
+   "strategy": "separate",
+   "revenue": {
+    "A": 34409.060429464946,
+    "B": 25557.651088731393,
+    "total": 59966.71151819634
+   },
+   "end_water_change_hm3": {
+    "A": 0.4664700000000024,
+    "B": 0.25,
+    "river": 0.0
+   },
+   "end_water_value": 2289.43479913611,
+   "score": 62256.146317332445,
+   "spill_hm3": {
+    "A": 0.0,
+    "B": 0.1379774999999999
+   },
+   "starts": 12,
+   "flow_cut_hm3": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "hours_below_minimum_flow": 0,
+   "daily_plans": [
+    {
+     "day": 0,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 1,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 2,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 3,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 4,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 5,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 6,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    }
+   ],
+   "seconds": 105.29792158398777
+  },
+  {
+   "week": "2026-11-03",
+   "forecast": "persistence",
+   "strategy": "together",
+   "revenue": {
+    "A": 33330.00010147885,
+    "B": 22610.034607574304,
+    "total": 55940.03470905316
+   },
+   "end_water_change_hm3": {
+    "A": 0.0023399999999997867,
+    "B": 0.25,
+    "river": 0.0
+   },
+   "end_water_value": 337.4236191187993,
+   "score": 56277.45832817196,
+   "spill_hm3": {
+    "A": 0.15346500000000066,
+    "B": 0.1468650000000029
+   },
+   "starts": 11,
+   "flow_cut_hm3": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "hours_below_minimum_flow": 0,
+   "daily_plans": [
+    {
+     "day": 0,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 1,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 2,
+     "planned_storage_end": {
+      "A": 2.4999999999999996,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 3,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 4,
+     "planned_storage_end": {
+      "A": 2.4999999999999996,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 5,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 6,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    }
+   ],
+   "seconds": 239.94466295815073
+  },
+  {
+   "week": "2026-11-10",
+   "forecast": "persistence",
+   "strategy": "together",
+   "revenue": {
+    "A": 40332.32654163741,
+    "B": 28666.075773844033,
+    "total": 68998.40231548145
+   },
+   "end_water_change_hm3": {
+    "A": -0.008129999999999082,
+    "B": 0.2479674999999999,
+    "river": 0.0
+   },
+   "end_water_value": 440.8495148443793,
+   "score": 69439.25183032583,
+   "spill_hm3": {
+    "A": 0.0,
+    "B": 0.007632499999997557
+   },
+   "starts": 13,
+   "flow_cut_hm3": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "hours_below_minimum_flow": 0,
+   "daily_plans": [
+    {
+     "day": 0,
+     "planned_storage_end": {
+      "A": 2.500000000000003,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 1,
+     "planned_storage_end": {
+      "A": 2.5000000000000004,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 2,
+     "planned_storage_end": {
+      "A": 2.4999999999999996,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 3,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 4,
+     "planned_storage_end": {
+      "A": 2.500000000000001,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 5,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 6,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    }
+   ],
+   "seconds": 246.49006958305836
+  },
+  {
+   "week": "2026-11-17",
+   "forecast": "persistence",
+   "strategy": "together",
+   "revenue": {
+    "A": 26180.181626302718,
+    "B": 18792.41347287393,
+    "total": 44972.595099176644
+   },
+   "end_water_change_hm3": {
+    "A": 0.007349999999998413,
+    "B": 0.25,
+    "river": 0.0
+   },
+   "end_water_value": 386.37224784349416,
+   "score": 45358.96734702014,
+   "spill_hm3": {
+    "A": 0.0,
+    "B": 0.010499999999999952
+   },
+   "starts": 10,
+   "flow_cut_hm3": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "hours_below_minimum_flow": 0,
+   "daily_plans": [
+    {
+     "day": 0,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 1,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 2,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 3,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 4,
+     "planned_storage_end": {
+      "A": 2.5000000000000004,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 5,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 6,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    }
+   ],
+   "seconds": 274.3865009578876
+  },
+  {
+   "week": "2026-11-24",
+   "forecast": "persistence",
+   "strategy": "together",
+   "revenue": {
+    "A": 34352.810155521816,
+    "B": 25855.645605455735,
+    "total": 60208.45576097755
+   },
+   "end_water_change_hm3": {
+    "A": 0.4664700000000028,
+    "B": 0.25,
+    "river": 0.0
+   },
+   "end_water_value": 2289.434799136112,
+   "score": 62497.890560113665,
+   "spill_hm3": {
+    "A": 0.0,
+    "B": 0.16297499999999984
+   },
+   "starts": 12,
+   "flow_cut_hm3": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "hours_below_minimum_flow": 0,
+   "daily_plans": [
+    {
+     "day": 0,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 0.9278199999999994
+     }
+    },
+    {
+     "day": 1,
+     "planned_storage_end": {
+      "A": 2.4999999999999987,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 2,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 0.91666
+     }
+    },
+    {
+     "day": 3,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 4,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 5,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    },
+    {
+     "day": 6,
+     "planned_storage_end": {
+      "A": 2.5,
+      "B": 1.0
+     }
+    }
+   ],
+   "seconds": 297.1475262090098
+  }
+ ],
+ "wall_seconds": 472.2061442080885
+}

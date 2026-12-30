@@ -30,6 +30,20 @@ from cascade_plants import FLOW_TO_STORAGE
 NUMBER_OF_PIECES = 4  # straight pieces of each power curve
 
 
+def water_already_in_river(release_before_start, travel_time):
+    """Releases of A in the last `travel_time` hours before hour 1, oldest first.
+
+    A single number means the same release in every one of those hours.
+    """
+
+    if np.ndim(release_before_start) == 0:
+        return np.full(travel_time, float(release_before_start))
+    in_river = np.asarray(release_before_start, dtype=float)
+    if len(in_river) != travel_time:
+        raise ValueError("release_before_start needs one value per travel hour")
+    return in_river
+
+
 def delay_release(release, travel_time, release_before_start):
     """Shift a release series by the travel time.
 
@@ -37,7 +51,7 @@ def delay_release(release, travel_time, release_before_start):
     """
 
     release = np.asarray(release, dtype=float)
-    already_in_river = np.full(travel_time, float(release_before_start))
+    already_in_river = water_already_in_river(release_before_start, travel_time)
     return np.concatenate([already_in_river, release])[: len(release)]
 
 
@@ -64,6 +78,9 @@ def build_cascade_model(
     run_of_river=False,
     same_water_in_river=True,
     plant_data=PLANTS,
+    river_target=None,
+    fixed_status=None,
+    end_penalty=None,
 ):
     """Create the Pyomo model without solving it.
 
@@ -72,7 +89,8 @@ def build_cascade_model(
         planned together, inflows["B"] contains the local inflow only. The
         water coming from A is added by the model itself.
     release_before_start: flow (m3/s) leaving A before hour 1. It is still
-        travelling and reaches B during the first hours.
+        travelling and reaches B during the first hours. One number, or one
+        value for each of the last `travel_time` hours (oldest first).
     head_factors: {"A": hourly array, "B": hourly array}; 1 = reference head.
     last_power: {"A": hourly array, "B": hourly array}, the plant power (MW) of
         the previous solve. It lets the model see that a fuller reservoir gives
@@ -82,6 +100,16 @@ def build_cascade_model(
     same_water_in_river: if True, the water travelling between A and B at the
         end equals the water travelling at the start. Without this rule, one
         plan could look better only because it leaves less water in the river.
+    river_target: sum (m3/s times hours) of A's releases in the last
+        `travel_time` hours of the plan. None: the water in the river at the
+        start. The back-test plans the rest of a week and keeps the target of
+        the week start.
+    fixed_status: {(plant, unit): (is_on, hours)}: the unit must keep this
+        status for the first `hours` hours (minimum up/down time that started
+        before the plan).
+    end_penalty: None for hard end-of-week rules. A number ($/hm3) makes them
+        soft: missing water is allowed but costs this much. The back-test needs
+        this, because a wrong forecast can make the hard rules impossible.
     """
 
     prices = np.asarray(prices, dtype=float)
@@ -98,6 +126,11 @@ def build_cascade_model(
         for plant in plants
         for unit, data in plant_data[plant]["turbines"].items()
     }
+
+    if "A" in plants and travel_time > 0:
+        in_river = water_already_in_river(release_before_start, travel_time)
+        if river_target is None:
+            river_target = float(in_river.sum())
 
     model = pyo.ConcreteModel()
     model.HOURS = pyo.RangeSet(1, number_of_hours)
@@ -150,8 +183,8 @@ def build_cascade_model(
         if p != "B" or "A" not in plants:
             return 0.0
         release_hour = t - travel_time
-        if release_hour < 1:
-            return release_before_start  # already in the river at the start
+        if release_hour < 1:  # already in the river at the start
+            return float(in_river[release_hour + travel_time - 1])
         return release(m, "A", release_hour)
 
     def water_balance_rule(m, p, t):
@@ -169,14 +202,22 @@ def build_cascade_model(
 
     # --------------------- 3. final storage of each plant --------------------
 
+    penalty_cost = 0
     if not run_of_river:
+        soft = end_penalty is not None
+        model.storage_missing = pyo.Var(
+            model.PLANTS, within=pyo.NonNegativeReals, bounds=(0, None if soft else 0)
+        )
         model.final_storage = pyo.Constraint(
             model.PLANTS,
-            rule=lambda m, p: m.storage[p, number_of_hours]
+            rule=lambda m, p: m.storage[p, number_of_hours] + m.storage_missing[p]
             >= reservoir[p]["target_final_storage"],
         )
+        penalty_cost = sum(model.storage_missing[p] for p in model.PLANTS)
 
         if "A" in plants and same_water_in_river and travel_time > 0:
+            model.river_above = pyo.Var(bounds=(0, None if soft else 0))
+            model.river_below = pyo.Var(bounds=(0, None if soft else 0))
             model.water_in_river = pyo.Constraint(
                 expr=sum(
                     release(model, "A", t)
@@ -184,8 +225,16 @@ def build_cascade_model(
                         number_of_hours - travel_time + 1, number_of_hours + 1
                     )
                 )
-                == travel_time * release_before_start
+                == river_target + model.river_above - model.river_below
             )
+            penalty_cost += FLOW_TO_STORAGE * (model.river_above + model.river_below)
+        penalty_cost = (end_penalty or 0.0) * penalty_cost
+
+    # Status that must be kept from before the plan started.
+    for (p, u), (status, hours) in (fixed_status or {}).items():
+        if p in plants:
+            for t in range(1, min(int(hours), number_of_hours) + 1):
+                model.is_on[p, u, t].fix(int(status))
 
     # ------------- 4-6. start/stop and minimum up/down time rules -------------
 
@@ -325,8 +374,9 @@ def build_cascade_model(
             for p in model.PLANTS
         )
 
+    model.end_penalty_cost = pyo.Expression(expr=penalty_cost)
     model.profit = pyo.Objective(
-        expr=sales_minus_starts + value_of_head + leftover_credit,
+        expr=sales_minus_starts + value_of_head + leftover_credit - penalty_cost,
         sense=pyo.maximize,
     )
     return model
@@ -444,6 +494,32 @@ def total_score(schedules, prices, leftover_value=None, plant_data=PLANTS):
     )
 
 
+def end_penalty_of(
+    schedules,
+    plant_data=PLANTS,
+    end_penalty=None,
+    travel_time=TRAVEL_TIME_HOURS,
+    release_before_start=0.0,
+    river_target=None,
+    same_water_in_river=True,
+    **_,
+):
+    """Cost of the soft end-of-week rules for a given schedule (0 if hard)."""
+
+    if end_penalty is None:
+        return 0.0
+    missing = sum(
+        max(0.0, plant_data[p]["reservoir"]["target_final_storage"] - s["storage"][-1])
+        for p, s in schedules.items()
+    )
+    if "A" in schedules and same_water_in_river and travel_time > 0:
+        if river_target is None:
+            river_target = water_already_in_river(release_before_start, travel_time).sum()
+        in_river = schedules["A"]["release"][-travel_time:].sum()
+        missing += FLOW_TO_STORAGE * abs(in_river - river_target)
+    return end_penalty * missing
+
+
 def solve_with_head_iteration(
     prices,
     inflows,
@@ -475,7 +551,7 @@ def solve_with_head_iteration(
         best_schedules = start_from
         best_score = total_score(
             start_from, prices, leftover_value, plant_data
-        )
+        ) - end_penalty_of(start_from, plant_data, **model_options)
 
     history = []
     previous = None
@@ -493,6 +569,7 @@ def solve_with_head_iteration(
         result = solve(model, relative_gap, time_limit_seconds)
         schedules = extract_schedules(model)
         score = total_score(schedules, prices, leftover_value, plant_data)
+        score -= float(pyo.value(model.end_penalty_cost))
         history.append({**result, "score": score})
 
         if score > best_score:

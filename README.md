@@ -22,6 +22,10 @@ Using the reservoirs raises the weekly revenue by 18.8%. Planning both plants to
 small. The joint model has 8,736 variables (2,688 binary); one solve takes about 40–50 s with
 HiGHS.
 
+**Planning with a forecast.** Re-planned every day with a persistence inflow forecast instead of
+perfect knowledge of the river, the joint plan earns **99.71%** of the perfect-foresight value
+over the four weeks of November ([back-test](#back-test-daily-re-planning-with-a-forecast)).
+
 ![The cascade](results/cascade/figures/system.png)
 
 ## Data
@@ -32,8 +36,8 @@ HiGHS.
 | River inflow to plant A (m³/s), 5-minute | Water Survey of Canada real-time data, station 02GA003, Grand River at Galt | `data/raw/realtime_02GA003_*.json` |
 
 Real-time flow timestamps are in UTC and are converted to EST (UTC−5), averaged to hourly
-values and gap-filled by linear interpolation. Prices and inflows are treated as known for the
-whole week. In the main week the price is $15–148/MWh (mean $50.6) and the inflow 13.0–18.6
+values and gap-filled by linear interpolation. Prices are treated as known for the whole week;
+inflows are known in the weekly study and forecast in the back-test. In the main week the price is $15–148/MWh (mean $50.6) and the inflow 13.0–18.6
 m³/s.
 
 Two inputs are **assumed**: side streams between the plants add a quarter of the flow at Galt,
@@ -159,6 +163,47 @@ differences below about 0.1% are not meaningful.
 
 ![When planning together helps](results/cascade/figures/when_it_matters.png)
 
+## Back-test: daily re-planning with a forecast
+
+The study above is **perfect foresight**: each week is planned once with the whole week's river
+flow known. `run_cascade_backtest.py` replays the four weeks of November with a rolling
+horizon. Every day at midnight:
+
+1. forecast the flow at Galt to the end of the week (side streams: 25% of the forecast);
+2. plan both plants from now to the end of the week (separately, or one joint plan started from the separate plans), from the real state of this moment;
+3. apply only the first 24 hours to the **real** flow: cut turbine flow if a reservoir would go below its minimum, spill if it would go above its maximum;
+4. carry the real state into the next day: storages, unit status and the hours it has been kept (minimum up/down times across midnight), and the water still travelling from A to B.
+
+The end-of-week rules are soft in these plans ($100,000 per hm³ missing). Each week is scored as
+real revenue plus the value of the water left, or minus the water missing, at the 25th-percentile
+price of the week: water in A counts at A and B, water in B and in the river at B only. The
+perfect-foresight plans are scored the same way.
+
+**Forecasts:**
+
+- **Persistence:** every future hour equals the last observed hour. For the first forecast (Nov 3, 00:00) the flow before the data starts is taken equal to the first hour, as for $R^0$.
+- **Real flow:** the measured flow itself, to separate the effect of re-planning from the effect of forecast errors.
+
+**Results** (one joint plan, % of perfect foresight):
+
+| Week starting | Nov 3 | Nov 10 | Nov 17 | Nov 24 | Four weeks |
+|---|---|---|---|---|---|
+| Daily re-planning, persistence | 99.0% | 99.9% | 99.9% | 100.0% | 99.71% ($233,574) |
+| Daily re-planning, real flow | 100.0% | 100.0% | 100.0% | 100.0% | 100.00% ($234,259) |
+| Perfect foresight, one plan a week | | | | | $234,249 |
+| Run-of-river | | | | | 87.6% ($205,309) |
+
+| Gain of one joint plan over separate plans | Daily, persistence | Daily, real flow | Perfect foresight |
+|---|---|---|---|
+| Four weeks | 0.36% | 0.37% | 0.34% |
+
+![Back-test](results/cascade/figures/backtest.png)
+
+- Re-planning itself costs nothing: with the real flow as forecast it matches the one-shot plans.
+- With persistence, the joint plan keeps 97.7% of the value of the reservoirs over run-of-river. The loss is in the two weeks with rain: on Nov 5 reservoir A was full when the unforecast rain arrived and spilled 0.15 hm³; in the last week A ended 0.47 hm³ above target. Without the value of the water left, the daily joint plan earns 98.9% of the perfect-foresight revenue.
+- Planning together pays as much with a forecast as with perfect foresight (0.36% against 0.34%).
+- Turbine flow was cut in one run only (separate plans, week of Nov 10, plant B, 0.002 hm³); no unit ran below its minimum flow.
+
 ## Checks
 
 `test_cascade.py`:
@@ -169,6 +214,12 @@ differences below about 0.1% are not meaningful.
 4. the separate and joint plans leave the same water in reservoir A and in the river;
 5. the joint plan is never worse than the separate plans, and every solve is optimal.
 
+`test_backtest.py`:
+
+1. persistence repeats the last observed hour;
+2. the real hourly operation of every run, replayed with the measured flow, obeys the delayed water balance and the storage limits;
+3. all 16 runs are complete, and no unit ran below its minimum flow.
+
 ## Files
 
 | File | Content |
@@ -178,8 +229,11 @@ differences below about 0.1% are not meaningful.
 | `cascade_model.py` | Pyomo model for one or two plants, travel time, head benefit, true-revenue re-scoring, head iteration |
 | `run_cascade.py` | the study: four weeks, travel time and reservoir size |
 | `cascade_charts.py` | figures, redrawn from the saved results |
-| `test_cascade.py` | the five checks |
-| `results/cascade/` | results (`cascade.json`), hourly schedules of the main week (CSV) and figures |
+| `test_cascade.py` | the five checks of the weekly study |
+| `run_cascade_backtest.py` | the back-test: daily re-planning with two forecasts, two strategies, four weeks |
+| `backtest_charts.py` | back-test figure |
+| `test_backtest.py` | the three checks of the back-test |
+| `results/cascade/` | results (`cascade.json`, `backtest.json`), hourly schedules (CSV) and figures |
 
 ## Running
 
@@ -192,6 +246,10 @@ python run_cascade.py          # full study, about 3-4 min with 6 processes
 python run_cascade.py --quick  # main week only, prints the result (about 1 min)
 python test_cascade.py         # the checks
 python cascade_charts.py       # redraw the figures
+
+python run_cascade_backtest.py # back-test, about 8 min with 8 processes
+python test_backtest.py        # checks of the back-test
+python backtest_charts.py      # redraw the back-test figure
 ```
 
 The earlier single-plant version of this project (one reservoir, Monte Carlo inflow scenarios
@@ -202,7 +260,8 @@ and a rolling-horizon back-test) is kept on the
 
 - The plants are hypothetical; the river flows at Galt and the prices are real.
 - The side-stream inflow is assumed, and the travel time is constant.
-- Prices and inflows are assumed known for the whole week.
+- Prices are assumed known for the whole week, also in the back-test.
+- The back-test forecast is persistence; it cannot see rain coming.
 - End-of-week storage is a fixed target for A; only extra water in B has a value.
 - The level of reservoir B does not affect the head of plant A (no tailwater effect).
 - Head iteration is a heuristic and does not guarantee the global optimum.
